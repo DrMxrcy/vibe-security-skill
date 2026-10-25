@@ -1,7 +1,7 @@
 {
   "project": "Secaudit",
   "currentVersion": "3.14.0",
-  "nextId": 77,
+  "nextId": 78,
   "items": [
     {
       "id": 1,
@@ -771,6 +771,14 @@
       "order": 0,
       "audience": "internal",
       "note": "Maintainer automation: pwn.watch advisory watcher opens locked issues per incident; a capped Copilot dispatcher turns eligible ones into reviewed PRs at zero Actions minutes."
+    },
+    {
+      "id": 77,
+      "slug": "add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse",
+      "title": "Add a data-integrity skill for concurrency, retry and idempotency abuse",
+      "type": "feature",
+      "version": "3.15.0",
+      "file": "plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md"
     }
   ],
   "settings": {

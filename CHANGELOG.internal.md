@@ -2,6 +2,11 @@
 
 _Full work log — every item, including internal/dev work. The curated public changelog is CHANGELOG.md._
 
+## v3.15.0 — (in progress)
+
+### ✨ New
+- (pending) Add a data-integrity skill for concurrency, retry and idempotency abuse
+
 ## v3.14.0 — 2026-10-23
 
 ### ✨ New
