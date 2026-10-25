@@ -10,7 +10,7 @@
 - Per-check vulnerable/benign fixtures as regression tests for grep heuristics (UnitOne tests/fixtures, Google expectations.md pattern)
 <!-- Free-form. Drop loose ideas here; scripts never touch this region. -->
 <!-- roadmap:auto:start -->
-**Current version: v3.14.0**
+**Current version: v3.15.0**
 
 ## 📊 Versions
 
@@ -46,12 +46,7 @@
 
 ### [x] v3.13.0 — 100% · 1 item · shipped 2026-10-20 ([history](CHANGELOG.internal.md))
 
-### [x] v3.14.0 — 100%
-- [x] **#76 Watch pwn.watch for new advisories and hand capped fixes to Copilot** `feature` — 100% ([plan](.roadmap/plans/076-watch-pwn-watch-for-new-advisories-and-hand-capped-fixes-to-copilot.md))
-- [x] **#72 Add a php-security skill covering PHP2Shell and PHP runtime floors** `feature` — 100% ([plan](.roadmap/plans/072-add-a-php-security-skill-covering-php2shell-and-php-runtime-floors.md))
-- [x] **#73 Flag Node2Shell: Brotli on untrusted input and EOL Node.js lines** `feature` — 100% ([plan](.roadmap/plans/073-flag-node2shell-brotli-on-untrusted-input-and-eol-node-js-lines.md))
-- [x] **#74 Cover the Storybook dev-server code-injection advisory (CVE-2026-114125)** `feature` — 100% ([plan](.roadmap/plans/074-cover-the-storybook-dev-server-code-injection-advisory-cve-2026-114125.md))
-- [x] **#75 Add pwn.watch as an optional live-incident source in monitor-deps.py** `feature` — 100% ([plan](.roadmap/plans/075-add-pwn-watch-as-an-optional-live-incident-source-in-monitor-deps-py.md))
+### [x] v3.14.0 — 100% · 5 items · shipped 2026-10-23 ([history](CHANGELOG.internal.md))
 
 ### [ ] v3.15.0 — 0%
 - [ ] **#77 Add a data-integrity skill for concurrency, retry and idempotency abuse** `feature` — 0% ([plan](.roadmap/plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md))
