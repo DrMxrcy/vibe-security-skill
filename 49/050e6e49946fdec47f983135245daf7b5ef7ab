@@ -1,0 +1,21 @@
+ROADMAP.md
+  s_fbc496dffa0e96::t_b7fec913fbde76 13,49
+.roadmap/config.json
+  s_fbc496dffa0e96::t_b7fec913fbde76 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "49050e6e49946fdec47f983135245daf7b5ef7ab",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
