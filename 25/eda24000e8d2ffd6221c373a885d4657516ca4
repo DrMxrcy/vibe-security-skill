@@ -1,0 +1,28 @@
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_7a230b6eea9165 5-9
+.roadmap/config.json
+  s_fbc496dffa0e96::t_7a230b6eea9165 4,774-781
+ROADMAP.md
+  s_fbc496dffa0e96::t_7a230b6eea9165 55-57
+.roadmap/plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md
+  s_fbc496dffa0e96::t_7a230b6eea9165 1-30
+  s_fbc496dffa0e96::t_d14d4567dc83f3 31-39
+CHANGELOG.md
+  s_fbc496dffa0e96::t_7a230b6eea9165 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "25eda24000e8d2ffd6221c373a885d4657516ca4",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
