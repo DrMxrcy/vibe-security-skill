@@ -778,7 +778,9 @@
       "title": "Add a data-integrity skill for concurrency, retry and idempotency abuse",
       "type": "feature",
       "version": "3.15.0",
-      "file": "plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md"
+      "file": "plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md",
+      "audience": "internal",
+      "note": "New data-integrity skill: races, isolation, idempotency, retry and queue abuse, framed as attacker-reachable bugs."
     }
   ],
   "settings": {

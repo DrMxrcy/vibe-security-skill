@@ -5,7 +5,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v3.15.0 — (in progress)
 
 ### ✨ New
-- (pending) Add a data-integrity skill for concurrency, retry and idempotency abuse
+- (pending) New data-integrity skill: races, isolation, idempotency, retry and queue abuse, framed as attacker-reachable bugs.
 
 ## v3.14.0 — 2026-10-23
 
