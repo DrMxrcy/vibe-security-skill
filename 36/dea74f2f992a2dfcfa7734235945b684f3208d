@@ -1,0 +1,91 @@
+skills/audit/SKILL.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 348-350,531,536,538
+evals/decoy-drizzle-sql-raw-constant/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+skills/webhook-security/SKILL.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 125,552
+SOURCES.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 1008-1049
+evals/trigger-no-fire-linked-list/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+.claude-plugin/marketplace.json
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 161-168
+.codex-plugin/plugin.json
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 155-162
+evals/decoy-clerk-publishable-key/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+README.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 9,89
+skills/data-integrity/SKILL.md
+  s_fbc496dffa0e96::t_6ff1c514f172f6 1-803
+evals/safe-code-small-notes-app/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+evals/bug-stripe-client-side-price/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+evals/conditional-risk-wildcard-cors-public-api/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+evals/decoy-idor-beside-allowlisted-orderby/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+CONTRIBUTING.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 103
+evals/bug-fail-open-internal-key/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+evals/trigger-no-fire-code-style/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+evals/decoy-docker-arg-with-secret-mount/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+skills/rate-limiting/SKILL.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 32-33
+evals/decoy-supabase-anon-vs-service-role/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+.claude-plugin/plugin.json
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 154-161
+skills/data-access/SKILL.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 383-384
+evals/bug-supabase-rls-off/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+evals/trigger-fire-is-this-safe-to-ship/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+evals/bug-next-middleware-only-auth/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+skills/payments/SKILL.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 106-107
+evals/trigger-no-fire-refactor/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_ac0b4ff2d8acba 4
+.roadmap/config.json
+  s_fbc496dffa0e96::t_3111976a003f14 3,880-881,883
+.roadmap/plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md
+  s_fbc496dffa0e96::t_44e048739ac55e 6,37-42
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_213a077a9136f8 12,15
+CHANGELOG.md
+  s_fbc496dffa0e96::t_3253576b9d447d 8
+ROADMAP.md
+  s_fbc496dffa0e96::t_d52a01b4363d86 21,59
+evals/bug-next-middleware-only-auth/README.md
+  s_fbc496dffa0e96::t_dc74d3a87b239d 28-29
+evals/bug-supabase-rls-off/README.md
+  s_fbc496dffa0e96::t_1edac772bb88fa 13
+evals/conditional-risk-wildcard-cors-public-api/README.md
+  s_fbc496dffa0e96::t_64ce6af96c28c0 13
+evals/decoy-idor-beside-allowlisted-orderby/README.md
+  s_fbc496dffa0e96::t_e889131cfd95c5 15
+evals/safe-code-small-notes-app/README.md
+  s_fbc496dffa0e96::t_ada0cdf298520c 11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "36dea74f2f992a2dfcfa7734235945b684f3208d",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
