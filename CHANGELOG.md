@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.16.0 — (in progress)
+
+### ✨ New
+- (pending) New checks for infrastructure-as-code: public storage buckets, open firewall rules, wildcard cloud permissions and secrets in Terraform files.
+
 ## v3.15.0 — (in progress)
 
 _Plus behind-the-scenes performance and reliability work._

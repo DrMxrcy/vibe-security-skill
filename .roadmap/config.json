@@ -1,7 +1,7 @@
 {
   "project": "Secaudit",
   "currentVersion": "3.15.0",
-  "nextId": 78,
+  "nextId": 85,
   "items": [
     {
       "id": 1,
@@ -780,7 +780,79 @@
       "version": "3.15.0",
       "file": "plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md",
       "audience": "internal",
-      "note": "New data-integrity skill: races, isolation, idempotency, retry and queue abuse, framed as attacker-reachable bugs."
+      "note": "New data-integrity skill: races, isolation, idempotency, retry and queue abuse, framed as attacker-reachable bugs.",
+      "order": 4
+    },
+    {
+      "id": 78,
+      "slug": "add-an-eval-suite-with-graders-decoys-and-trigger-tests-for-the-skills",
+      "title": "Add an eval suite with graders, decoys and trigger tests for the skills",
+      "type": "feature",
+      "version": "3.15.0",
+      "file": "plans/078-add-an-eval-suite-with-graders-decoys-and-trigger-tests-for-the-skills.md",
+      "order": 0,
+      "audience": "internal"
+    },
+    {
+      "id": 79,
+      "slug": "tighten-audit-finding-quality-dismissal-tests-severity-rubric-and-dismissed-table",
+      "title": "Tighten audit finding quality: dismissal tests, severity rubric and dismissed table",
+      "type": "feature",
+      "version": "3.15.0",
+      "file": "plans/079-tighten-audit-finding-quality-dismissal-tests-severity-rubric-and-dismissed-table.md",
+      "order": 1,
+      "audience": "internal"
+    },
+    {
+      "id": 80,
+      "slug": "make-pr-diff-audits-history-aware-and-recon-an-entry-point-inventory",
+      "title": "Make PR-diff audits history-aware and recon an entry-point inventory",
+      "type": "feature",
+      "version": "3.15.0",
+      "file": "plans/080-make-pr-diff-audits-history-aware-and-recon-an-entry-point-inventory.md",
+      "order": 2,
+      "audience": "internal"
+    },
+    {
+      "id": 81,
+      "slug": "add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks",
+      "title": "Add a .secaudit/model.md convention for exposure, invariants and accepted risks",
+      "type": "feature",
+      "version": "3.15.0",
+      "file": "plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md",
+      "order": 3,
+      "audience": "internal"
+    },
+    {
+      "id": 82,
+      "slug": "add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam",
+      "title": "Add an iac-security skill for Terraform, CloudFormation and cloud IAM",
+      "type": "feature",
+      "version": "3.16.0",
+      "file": "plans/082-add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam.md",
+      "order": 0,
+      "audience": "public",
+      "note": "New checks for infrastructure-as-code: public storage buckets, open firewall rules, wildcard cloud permissions and secrets in Terraform files."
+    },
+    {
+      "id": 83,
+      "slug": "add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks",
+      "title": "Add a package-health script, rubric and optional pre-install and secret-write hooks",
+      "type": "feature",
+      "version": "3.16.0",
+      "file": "plans/083-add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks.md",
+      "order": 1,
+      "audience": "internal"
+    },
+    {
+      "id": 84,
+      "slug": "add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns",
+      "title": "Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns",
+      "type": "feature",
+      "version": "3.16.0",
+      "file": "plans/084-add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns.md",
+      "order": 2,
+      "audience": "internal"
     }
   ],
   "settings": {
