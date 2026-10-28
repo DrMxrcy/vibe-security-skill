@@ -156,9 +156,9 @@ See `scripts/hooks/README.md`.
 - https://docs.deps.dev/api/v3/ — deps.dev API v3: versions, attestations, related projects, resolved dependency graphs
 - https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md — npm registry API (package and version documents)
 - https://github.com/npm/registry/blob/main/docs/download-counts.md — npm download-counts API
-- https://docs.npmjs.com/cli/v11/using-npm/scripts — npm lifecycle scripts (preinstall, install, postinstall; implicit node-gyp rebuild)
-- https://docs.npmjs.com/cli/v11/commands/npm-deprecate — npm deprecate
-- https://docs.npmjs.com/generating-provenance-statements — npm provenance statements
+- https://docs.npmjs.com/cli/v11/using-npm/scripts/ — npm lifecycle scripts (preinstall, install, postinstall; implicit node-gyp rebuild)
+- https://docs.npmjs.com/cli/v11/commands/npm-deprecate/ — npm deprecate
+- https://docs.npmjs.com/generating-provenance-statements/ — npm provenance statements
 - https://docs.pypi.org/api/json/ — PyPI JSON API (releases, files, yanked, ownership)
 - https://docs.pypi.org/attestations/ — PyPI attestations
 - https://peps.python.org/pep-0592/ — PEP 592, yanked releases

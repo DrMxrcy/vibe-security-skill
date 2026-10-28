@@ -290,9 +290,9 @@ Last verified: 2026-10-17.
 - https://docs.deps.dev/api/v3/ — deps.dev API v3: version publish dates, deprecation, attestations, related repositories and resolved dependency graphs
 - https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md — npm registry API: package and version documents (maintainers, scripts, deprecated, dist.attestations)
 - https://github.com/npm/registry/blob/main/docs/download-counts.md — npm download-counts API used by the pre-install gate (< 100 downloads last week asks)
-- https://docs.npmjs.com/cli/v11/using-npm/scripts — npm lifecycle scripts: preinstall/install/postinstall, plus the implicit node-gyp rebuild when binding.gyp is present
-- https://docs.npmjs.com/cli/v11/commands/npm-deprecate — npm deprecate: sets the version document's `deprecated` field
-- https://docs.npmjs.com/generating-provenance-statements — npm provenance statements
+- https://docs.npmjs.com/cli/v11/using-npm/scripts/ — npm lifecycle scripts: preinstall/install/postinstall, plus the implicit node-gyp rebuild when binding.gyp is present
+- https://docs.npmjs.com/cli/v11/commands/npm-deprecate/ — npm deprecate: sets the version document's `deprecated` field
+- https://docs.npmjs.com/generating-provenance-statements/ — npm provenance statements
 - https://docs.pypi.org/api/json/ — PyPI JSON API: releases, files, yanked, ownership roles
 - https://peps.python.org/pep-0592/ — PEP 592, yanked releases
 - https://pypi.org/classifiers/ — PyPI trove classifiers (`Development Status :: 7 - Inactive`)
@@ -677,7 +677,7 @@ Section added and sourced 2026-10-23; the file-wide "Last verified" date above p
 - https://github.com/advisories/GHSA-mrrh-fwg8-r2c3 — CVE-2025-30066, tj-actions/changed-files tag repointing
 - https://www.cisa.gov/known-exploited-vulnerabilities-catalog — CISA KEV: CVE-2025-30066 listed 2025-03-18
 - https://www.wiz.io/blog/m-red-team-asyncapi-supply-chain-compromise-via-github-actions — AsyncAPI, July 2026: `pull_request_target` + PR-head checkout
-- https://old.tanstack.com/blog/npm-supply-chain-compromise-postmortem — TanStack, May 2026: pwn request, cache poisoning, OIDC token theft
+- https://tanstack.com/blog/npm-supply-chain-compromise-postmortem — TanStack, May 2026: pwn request, cache poisoning, OIDC token theft
 - https://www.wiz.io/blog/mini-shai-hulud-strikes-again-tanstack-more-npm-packages-compromised — secondary analysis of the TanStack compromise
 - https://adnanthekhan.com/2024/05/06/the-monsters-in-your-build-cache-github-actions-cache-poisoning/ — branches as the cache security boundary
 - https://www.legitsecurity.com/blog/artifact-poisoning-vulnerability-discovered-in-rust — artifact poisoning via `workflow_run` + `download-artifact`
