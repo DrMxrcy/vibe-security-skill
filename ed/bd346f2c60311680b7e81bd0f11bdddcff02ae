@@ -1,0 +1,23 @@
+skills/database/SKILL.md
+  s_fbc496dffa0e96::t_cc4ac4c2cff4f0 57,59-70,73,75-81,83-85,92-95
+  s_fbc496dffa0e96::t_c2be2358ed04cc 251
+  s_fbc496dffa0e96::t_70d50655e2c56f 96
+skills/postgres-security/SKILL.md
+  s_fbc496dffa0e96::t_cc4ac4c2cff4f0 305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "edbd346f2c60311680b7e81bd0f11bdddcff02ae",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
