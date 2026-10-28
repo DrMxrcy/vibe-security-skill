@@ -1,0 +1,49 @@
+scripts/hooks/secret-write-guard.py
+  s_fbc496dffa0e96::t_a391dd22bf4220 1-360
+scripts/hooks/pkg-gate.py
+  s_fbc496dffa0e96::t_a391dd22bf4220 1-1262
+scripts/tests/test_hooks.py
+  s_fbc496dffa0e96::t_a391dd22bf4220 1-839
+README.md
+  s_fbc496dffa0e96::t_a391dd22bf4220 112-123
+scripts/tests/test_pkg_health.py
+  s_fbc496dffa0e96::t_a391dd22bf4220 1-628
+SOURCES.md
+  s_fbc496dffa0e96::t_a391dd22bf4220 285-301
+scripts/hooks/README.md
+  s_fbc496dffa0e96::t_a391dd22bf4220 1-204
+scripts/pkg-health.py
+  s_fbc496dffa0e96::t_a391dd22bf4220 1-963
+.roadmap/config.json
+  s_fbc496dffa0e96::t_b6c1ce3ee589e5 881
+.roadmap/plans/083-add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks.md
+  s_fbc496dffa0e96::t_deebc135bccfe2 6,28-33
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_aea93640c5b22a 9
+ROADMAP.md
+  s_fbc496dffa0e96::t_63706563220a19 66,68
+docs/monitoring.md
+  s_fbc496dffa0e96::t_e1747d97afcb5b 95-142
+skills/secrets/SKILL.md
+  s_fbc496dffa0e96::t_8187e4b75b0aa4 81-96
+skills/supply-chain/SKILL.md
+  s_fbc496dffa0e96::t_7cee7d2b60ad46 87-91,186-208,577-580
+skills/supply-chain/references/package-health.md
+  s_fbc496dffa0e96::t_d8f66555953502 1-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "45e12a496dbff561325d4b62e9fe25562ea97a78",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
