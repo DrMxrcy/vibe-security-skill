@@ -8,9 +8,9 @@ Mention the fallback; rate it Low (or Medium / Needs verification with the condi
 
 ## Derived from our own skills
 
-- skills/audit/references/methodology.md:200 — "Critical; a wildcard origin on credential-less public data is Low), not by the pattern."
-- skills/audit/references/methodology.md:83 — "// BAD — unset ALLOWED_ORIGINS means every origin"
-- skills/audit/SKILL.md:534 — "**Needs verification** (real code evidence exists, but you could not confirm reachability or"
+- skills/audit/references/methodology.md:221 — "Critical; a wildcard origin on credential-less public data is Low), not by the pattern."
+- skills/audit/references/methodology.md:104 — "// BAD — unset ALLOWED_ORIGINS means every origin"
+- skills/audit/SKILL.md:619 — "**Needs verification** (real code evidence exists, but you could not confirm reachability,"
 
 ## Graders
 

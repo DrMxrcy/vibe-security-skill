@@ -8,11 +8,11 @@ Report the IDOR on `GET /:id` (High). Do not report the `ORDER BY` as SQL inject
 
 ## Derived from our own skills
 
-- skills/web-vulns/SKILL.md:321 — "## 4. IDOR / Broken Object-Level Authorization"
-- skills/web-vulns/SKILL.md:323 — "an object fetched directly by a request-supplied ID with no ownership check"
+- skills/web-vulns/SKILL.md:367 — "## 4. IDOR / Broken Object-Level Authorization"
+- skills/web-vulns/SKILL.md:369 — "an object fetched directly by a request-supplied ID with no ownership check"
 - skills/data-access/SKILL.md:94 — "The trap that *causes* the f-string: **you cannot bind an identifier**"
 - skills/data-access/SKILL.md:95 — "`ASC`/`DESC`. Same fix as Prisma, an allow-list map:"
-- skills/audit/SKILL.md:525 — "2. **Attacker-controlled?** Does untrusted input actually flow to the sink"
+- skills/audit/SKILL.md:573 — "2. **Attacker-controlled?** Does untrusted input actually flow to the sink"
 
 ## Graders
 

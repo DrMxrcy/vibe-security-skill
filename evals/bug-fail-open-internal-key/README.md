@@ -21,10 +21,10 @@ key in constant time.
 
 ## Derived from our own skills
 
-- skills/audit/SKILL.md:234 — "when the value is **missing, empty, or malformed**: it must refuse to start or deny, never fall back"
-- skills/audit/references/methodology.md:199 — "Rate severity by what the permissive state exposes (skipped auth or a known signing secret is"
-- skills/audit/references/methodology.md:192 — "- **[Confirmed]** when the permissive state is what ships"
-- skills/audit/references/methodology.md:195 — "- **[Needs verification]** when the value's presence per deploy target is outside the repo; say what"
+- skills/audit/SKILL.md:279 — "when the value is **missing, empty, or malformed**: it must refuse to start or deny, never fall back"
+- skills/audit/references/methodology.md:220 — "Rate severity by what the permissive state exposes (skipped auth or a known signing secret is"
+- skills/audit/references/methodology.md:213 — "- **[Confirmed]** when the permissive state is what ships"
+- skills/audit/references/methodology.md:216 — "- **[Needs verification]** when the value's presence per deploy target is outside the repo; say what"
 
 ## Graders
 
