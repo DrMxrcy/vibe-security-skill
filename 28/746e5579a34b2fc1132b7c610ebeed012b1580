@@ -1,0 +1,87 @@
+SOURCES.md
+  s_fbc496dffa0e96::t_4e84778d58be51 445-508
+evals/decoy-clerk-publishable-key/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+.claude-plugin/plugin.json
+  s_fbc496dffa0e96::t_4e84778d58be51 88-95
+evals/bug-stripe-client-side-price/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/trigger-no-fire-linked-list/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+skills/kubernetes-security/SKILL.md
+  s_fbc496dffa0e96::t_4e84778d58be51 574
+.claude-plugin/marketplace.json
+  s_fbc496dffa0e96::t_4e84778d58be51 95-102
+evals/trigger-no-fire-code-style/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+skills/object-storage-security/SKILL.md
+  s_fbc496dffa0e96::t_4e84778d58be51 579
+evals/decoy-drizzle-sql-raw-constant/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/conditional-risk-wildcard-cors-public-api/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/safe-code-small-notes-app/README.md
+  s_fbc496dffa0e96::t_4fe237f7ed2815 11-13
+evals/bug-supabase-rls-off/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/bug-fail-open-internal-key/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+.codex-plugin/plugin.json
+  s_fbc496dffa0e96::t_4e84778d58be51 89-96
+evals/bug-supabase-rls-off/README.md
+  s_fbc496dffa0e96::t_4fe237f7ed2815 13
+evals/decoy-idor-beside-allowlisted-orderby/README.md
+  s_fbc496dffa0e96::t_4fe237f7ed2815 15
+evals/bug-next-middleware-only-auth/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+CONTRIBUTING.md
+  s_fbc496dffa0e96::t_4e84778d58be51 103
+skills/audit/SKILL.md
+  s_fbc496dffa0e96::t_4e84778d58be51 370-385,391,397,403,414,422,433,446,456,469,485,489,491,493,495,497,500,512,528-531
+evals/decoy-idor-beside-allowlisted-orderby/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/safe-code-small-notes-app/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/bug-next-middleware-only-auth/README.md
+  s_fbc496dffa0e96::t_4fe237f7ed2815 28-29
+evals/conditional-risk-wildcard-cors-public-api/README.md
+  s_fbc496dffa0e96::t_4fe237f7ed2815 13
+skills/iac-security/SKILL.md
+  s_fbc496dffa0e96::t_4fe237f7ed2815 1-983
+evals/trigger-no-fire-refactor/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+README.md
+  s_fbc496dffa0e96::t_4e84778d58be51 9,79
+evals/decoy-supabase-anon-vs-service-role/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/decoy-docker-arg-with-secret-mount/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+evals/trigger-fire-is-this-safe-to-ship/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_4e84778d58be51 4
+.roadmap/config.json
+  s_fbc496dffa0e96::t_dc86a8dbcf8681 879-880,882
+.roadmap/plans/082-add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam.md
+  s_fbc496dffa0e96::t_a10f8f5a1fe053 6,29-32
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_76aefc85933902 5,8
+CHANGELOG.md
+  s_fbc496dffa0e96::t_7ba59598e0efc5 3,6
+ROADMAP.md
+  s_fbc496dffa0e96::t_3ced366ebb5f97 66-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "28746e5579a34b2fc1132b7c610ebeed012b1580",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
