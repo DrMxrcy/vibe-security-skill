@@ -84,6 +84,11 @@ uv pip install --only-binary :all: somepkg
 pip download --no-deps --no-binary :all: somepkg && tar tzf somepkg-*.tar.gz   # then read setup.py
 ```
 
+To check a package automatically before an agent installs it, see the optional pre-install
+hook in `scripts/hooks/` (`pkg-gate.py`). It denies names that do not exist on the public
+registry and asks about young, obscure or lookalike names. It is best-effort: it fails open
+if it crashes or is disabled.
+
 ## Lock File Hygiene
 
 Always commit lock files (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`). Lock files pin
@@ -177,6 +182,29 @@ For deeper behavioral analysis (install scripts, suspicious package behavior), c
 ```bash
 pip-audit
 ```
+
+### Package health: measure it, and never call an unmeasured criterion clean
+
+An advisory scan answers "is this version vulnerable?". It does not answer "is this
+package still maintained, and who can publish to it?". For that, run
+`python3 scripts/pkg-health.py --path .` from a secaudit checkout. It measures each direct
+dependency (`--all` adds transitive ones) from free public APIs: last release,
+deprecation, maintainer count, install scripts, provenance, tree size, and upstream
+activity or archival. Each criterion gets one of three states:
+
+- **ASSESSED-CLEAN**: measured, and inside the threshold.
+- **FLAGGED** (reason): measured, and outside it. `[high]` covers not on the registry,
+  deprecated, abandoned and archived. `[warn]` covers stale, single maintainer, install
+  scripts, no provenance and a large tree.
+- **UNASSESSABLE** (reason): not measured, because an API failed, a field was missing or
+  the run was offline. **This is never clean.** Report it as "not checked", never as "no
+  issues".
+
+The thresholds (> 2 years without a release = abandoned, 1 to 2 years = stale, a single
+maintainer = warning, > 30 direct or > 100 transitive dependencies) are heuristics, not
+standards. Each one's source is in
+[`references/package-health.md`](references/package-health.md). A FLAGGED line is a reason
+to look, not a verdict on the package.
 
 ### A clean `npm audit` is not evidence of a clean dependency tree
 
@@ -546,3 +574,7 @@ grep -rn "secret\|changeme\|keyboard.cat\|supersecret" --include="*.ts" --includ
 - https://docs.npmjs.com/cli/v11/using-npm/dependency-selectors/ -- `npm query` `:attr()` selector; attribute selectors match string values
 - https://github.com/pnpm/pnpm/releases/tag/v10.0.0 -- pnpm 10: dependency lifecycle scripts not run by default; `pnpm.onlyBuiltDependencies`
 - https://pnpm.io/settings/build -- pnpm 11+: `allowBuilds`, `strictDepBuilds` default true, `dangerouslyAllowAllBuilds`; onlyBuiltDependencies and related settings removed in v11
+- https://github.com/snyk/studio-recipes/blob/main/command_directives/synchronous_remediation/skills/secure-dependency-health-check/references/package-evaluation-criteria.md -- Snyk package-evaluation criteria (Apache-2.0): staleness, maintainer and dependency-count heuristics used by pkg-health.py (numbers attributed, text not copied)
+- https://github.com/trailofbits/skills/tree/main/plugins/supply-chain-risk-auditor -- Trail of Bits supply-chain risk auditor (CC-BY-SA-4.0): tri-state, absent-is-never-clean idea only
+- https://github.com/ossf/scorecard/blob/main/docs/checks.md -- OpenSSF Scorecard checks (Maintained)
+- https://docs.deps.dev/api/v3/ -- deps.dev API v3

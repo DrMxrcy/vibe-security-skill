@@ -3,7 +3,7 @@ id: 83
 title: Add a package-health script, rubric and optional pre-install and secret-write hooks
 type: feature
 version: 3.16.0
-status: planned
+status: done
 created: 2026-10-28
 ---
 
@@ -25,6 +25,9 @@ created: 2026-10-28
 - **Fails if:** any script writes outside its own temp state, edits user settings, or reports a package healthy from data it could not fetch.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: pkg-health.py with tri-state output, mocked tests and the rubric document -> target: scripts/pkg-health.py, scripts/tests/test_pkg_health.py, skills/supply-chain/references/package-health.md
-- [ ] Step 2: Pre-install gate hook and secret-write guard with tests and README -> target: scripts/hooks/
-- [ ] Step 3: Link from supply-chain and secrets skills; SOURCES; docs -> target: skills/supply-chain/SKILL.md, skills/secrets/SKILL.md, SOURCES.md, README.md
+- [x] Step 1: pkg-health.py with tri-state output, mocked tests and the rubric document -> target: scripts/pkg-health.py, scripts/tests/test_pkg_health.py, skills/supply-chain/references/package-health.md
+  > evidence: pkg-health.py: tri-state, API failure/missing/mismatched/empty/NaN/future -> UNASSESSABLE; non-registry deps UNASSESSABLE; unittest discover scripts/tests: 206 OK (153 for plan 83); live pkg-health on left-pad + git dep; verifier: 3 loops (opus then sonnet x2), final round verified by parent (2026-10-28)
+- [x] Step 2: Pre-install gate hook and secret-write guard with tests and README -> target: scripts/hooks/
+  > evidence: pkg-gate.py: newline/redirect/wrapper/heredoc-aware parser with 2.5s parse budget; fails closed to ask; prints NO decision (not allow) on clean installs so allow cannot approve the whole command line; hook tests 67 OK on Python 3.9/3.10/3.11/3.14/3.15; reviewer harness ~390 commands (2026-10-28)
+- [x] Step 3: Link from supply-chain and secrets skills; SOURCES; docs -> target: skills/supply-chain/SKILL.md, skills/secrets/SKILL.md, SOURCES.md, README.md
+  > evidence: supply-chain rubric + hooks README + wiring (README, SOURCES, supply-chain, secrets, docs/monitoring); secret-write-guard on Python 3.8+, 2 MB adversarial inputs <0.25s, redaction 4 chars max; freshness --self-check OK, --only manifests/fixclaims current (2026-10-28)

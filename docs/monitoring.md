@@ -92,6 +92,54 @@ The monitor is built to fail **loud**, never clean:
 - 429 and 5xx responses are retried before anything is believed. A transient error is never
   reported as a finding, and never as a pass.
 
+## Package health (`scripts/pkg-health.py`)
+
+`monitor-deps.py` ranks known vulnerabilities. `pkg-health.py` measures the signals that
+come **before** an advisory exists: whether a dependency is still maintained, who can
+publish it, and what runs when it installs. It reads the same files (`package-lock.json`
+v1/v2/v3, `uv.lock`, `requirements.txt` `==` pins), measures direct dependencies by
+default, and with `--all` the whole locked tree (capped by `--max`, default 150).
+
+```bash
+python3 scripts/pkg-health.py --path ../myapp
+python3 scripts/pkg-health.py --path ../myapp --all --max 300
+python3 scripts/pkg-health.py --json --fail-on high      # CI: fail on strong signals only
+python3 scripts/pkg-health.py --offline                  # no network: everything UNASSESSABLE
+```
+
+Per package and criterion it prints **ASSESSED-CLEAN**, **FLAGGED** (with the threshold and
+a `[high]` or `[warn]` level) or **UNASSESSABLE** (with the reason). The criteria are:
+exists on the registry, last release (> 2 years abandoned, 1 to 2 years stale), deprecated
+or yanked, maintainer count, install scripts (or an sdist-only PyPI release), provenance
+attestation, direct and transitive dependency counts, OpenSSF Scorecard `Maintained`, and
+GitHub `archived`. The thresholds are heuristics, and their sources are in
+`skills/supply-chain/references/package-health.md`.
+
+Data sources are free and need no key: the npm registry, PyPI JSON, deps.dev, the OpenSSF
+Scorecard API, and the GitHub REST API (unauthenticated: 60 requests an hour, after which
+`archived` turns UNASSESSABLE). Calls have timeouts, retry on 429 and 5xx, run at most 4
+packages at a time, and pause briefly between calls. The script writes nothing to disk.
+
+A dependency the lockfile shows was not installed from the public registry (a git URL,
+a `file:` tarball, a private registry or index such as `npm.pkg.github.com`, or no recorded
+source) is never measured against the unrelated public package of the same name: all its
+criteria are UNASSESSABLE and it is listed at the end of the report. Workspace packages,
+uv extras and dependency groups are included and marked with where they were declared.
+
+Failure behaviour follows the same fail-loud rule as the monitor:
+
+- An API failure, a timeout, a malformed response or a missing field is **UNASSESSABLE,
+  never clean**, and the run ends with a loud count of everything it could not measure.
+- `--fail-on flagged` exits 1 on any FLAGGED criterion, `--fail-on high` only on `[high]`.
+  The default `never` only reports. UNASSESSABLE alone never sets exit 1, because missing
+  data is not evidence of risk, but it is never folded into a pass.
+- No supported dependency file found, or the script itself failing, exits 2.
+
+`scripts/hooks/` adds two optional Claude Code hooks for interactive sessions: a
+pre-install gate (`pkg-gate.py`) and a secret-write guard (`secret-write-guard.py`). They
+are opt-in, installed by you from the snippet in `scripts/hooks/README.md`, and
+best-effort: they fail open when they crash or are disabled.
+
 ## Optional: live incidents from pwn.watch (`--pwnwatch`)
 
 OSV indexes packages. It does not index language runtimes, and a vendor-only advisory can take

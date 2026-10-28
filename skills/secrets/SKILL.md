@@ -78,6 +78,22 @@ When auditing, search for:
 - `process.env.NEXT_PUBLIC_` or `import.meta.env.VITE_` referencing anything with "secret", "private", "service", or "key" in the name
 - Hardcoded URLs containing credentials (e.g., `postgresql://user:password@host`)
 
+**Catch secrets before they reach disk (optional).** `scripts/hooks/secret-write-guard.py`
+is an opt-in Claude Code PreToolUse hook. Before a Write, Edit, MultiEdit, NotebookEdit or
+Bash call runs, it scans the text about to be written for AWS `AKIA`/`ASIA` key IDs, GitHub
+`ghp_`/`github_pat_` tokens, GitLab `glpat-`, npm `npm_`, SendGrid, Twilio and DigitalOcean
+tokens, Stripe `sk_live_`/`rk_live_` keys, Slack `xox?-`/`xapp-` tokens
+and webhook URLs, OpenAI (including legacy `sk-` keys), Anthropic, Google `AIza` and
+Hugging Face `hf_` keys, private-key PEM blocks, JWTs, `Bearer` tokens, URLs with an
+embedded password, and high-entropy values assigned to `*SECRET*`/`*TOKEN*`/`*PASSWORD*`/
+`*API_KEY*`/`*_KEY` names. On a match it asks the user, naming the rule and showing only
+the first 4 characters of the value (the same redaction rule as above; never the variable
+name or the length); it never denies. It ignores
+obvious placeholders and vendors' published dummy keys. The user installs it from the
+settings snippet in `scripts/hooks/README.md` (Python 3.8 or newer); secaudit never edits
+settings. It is a best-effort tripwire, not a security boundary: it fails open if it
+crashes or is disabled.
+
 ## Common AI-Generated Default Credentials
 
 AI code generation tools consistently produce applications with hardcoded default credentials.

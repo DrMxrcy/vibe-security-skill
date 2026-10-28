@@ -63,8 +63,8 @@
 - [x] **#81 Add a .secaudit/model.md convention for exposure, invariants and accepted risks** `feature` — 100% ([plan](.roadmap/plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md))
 - [ ] **#77 Add a data-integrity skill for concurrency, retry and idempotency abuse** `feature` — 0% ([plan](.roadmap/plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md))
 
-### [ ] v3.16.0 — 29%
+### [ ] v3.16.0 — 71%
 - [ ] **#82 Add an iac-security skill for Terraform, CloudFormation and cloud IAM** `feature` — 0% ([plan](.roadmap/plans/082-add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam.md))
-- [ ] **#83 Add a package-health script, rubric and optional pre-install and secret-write hooks** `feature` — 0% ([plan](.roadmap/plans/083-add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks.md))
+- [x] **#83 Add a package-health script, rubric and optional pre-install and secret-write hooks** `feature` — 100% ([plan](.roadmap/plans/083-add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks.md))
 - [x] **#84 Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns** `feature` — 100% ([plan](.roadmap/plans/084-add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns.md))
 <!-- roadmap:auto:end -->

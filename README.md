@@ -109,6 +109,18 @@ coding agent for a reviewed PR (see the maintainers section of `docs/monitoring.
 
 The skills have an eval suite in `evals/` (decoys, safe code, real bugs, and fire/no-fire trigger cases): `python3 scripts/test-graders.py` checks its graders for free, and `evals/README.md` explains the paid `claude plugin eval` runs.
 
+`scripts/pkg-health.py` asks the question before "is it vulnerable?": is each dependency
+still a sensible thing to depend on? It measures every direct dependency (`--all` adds
+transitive ones) from free public APIs: last release, deprecation, maintainer count,
+install scripts, provenance, tree size, and upstream activity or archival. Each criterion
+gets one of three states: ASSESSED-CLEAN, FLAGGED, or UNASSESSABLE. A measurement it could
+not take is never reported as clean. The rubric is in
+`skills/supply-chain/references/package-health.md`. `scripts/hooks/` holds two optional
+Claude Code hooks: a pre-install gate that denies a package name missing from the public
+registry and asks about young, obscure or lookalike ones, and a guard that asks before
+secret-shaped text is written. Both are opt-in and best-effort; they are not a security
+boundary (see `scripts/hooks/README.md`).
+
 ## Why a security plugin for AI-generated code
 
 AI assistants reliably get a recurring set of security patterns wrong, which leads to real breaches: stolen API keys, drained billing accounts, and fully exposed databases. The core principle running through every skill: **never trust the client.** Every price, user ID, role, subscription status, and rate-limit counter must be validated or enforced server-side.

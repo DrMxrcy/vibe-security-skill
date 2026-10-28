@@ -282,6 +282,23 @@ Last verified: 2026-10-17.
 - https://docs.npmjs.com/cli/v11/using-npm/dependency-selectors/ — `npm query` `:attr()` selector; attribute selectors match string values
 - https://github.com/pnpm/pnpm/releases/tag/v10.0.0 — pnpm 10: dependency lifecycle scripts not run by default; `pnpm.onlyBuiltDependencies`
 - https://pnpm.io/settings/build — pnpm 11+: `allowBuilds`, `strictDepBuilds` default true, `dangerouslyAllowAllBuilds`; onlyBuiltDependencies removed in v11
+- https://github.com/snyk/studio-recipes/blob/main/command_directives/synchronous_remediation/skills/secure-dependency-health-check/references/package-evaluation-criteria.md — Snyk package-evaluation criteria (Apache-2.0): the staleness (1-2 years stale, > 2 years abandoned), single-maintainer and dependency-count (10/30 direct, > 100 transitive) heuristics `pkg-health.py` uses; the numbers are attributed and marked as heuristics, and no text is copied
+- https://github.com/snyk/studio-recipes/tree/main/guardrail_directives/package_enforcement — Snyk package-enforcement hook (Apache-2.0): the idea of gating new packages from an agent hook; no code used
+- https://github.com/trailofbits/skills/tree/main/plugins/supply-chain-risk-auditor — Trail of Bits supply-chain risk auditor (CC-BY-SA-4.0): source of the idea that every criterion is assessed-clean, flagged or unassessable, and that an absent measurement is never clean; written in our own words
+- https://github.com/ossf/scorecard/blob/main/docs/checks.md — OpenSSF Scorecard checks; `Maintained` (activity over 90 days, archived scores 0) backs the `upstream_activity` criterion
+- https://api.securityscorecards.dev/ — OpenSSF Scorecard public API used by `pkg-health.py`
+- https://docs.deps.dev/api/v3/ — deps.dev API v3: version publish dates, deprecation, attestations, related repositories and resolved dependency graphs
+- https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md — npm registry API: package and version documents (maintainers, scripts, deprecated, dist.attestations)
+- https://github.com/npm/registry/blob/main/docs/download-counts.md — npm download-counts API used by the pre-install gate (< 100 downloads last week asks)
+- https://docs.npmjs.com/cli/v11/using-npm/scripts — npm lifecycle scripts: preinstall/install/postinstall, plus the implicit node-gyp rebuild when binding.gyp is present
+- https://docs.npmjs.com/cli/v11/commands/npm-deprecate — npm deprecate: sets the version document's `deprecated` field
+- https://docs.npmjs.com/generating-provenance-statements — npm provenance statements
+- https://docs.pypi.org/api/json/ — PyPI JSON API: releases, files, yanked, ownership roles
+- https://peps.python.org/pep-0592/ — PEP 592, yanked releases
+- https://pypi.org/classifiers/ — PyPI trove classifiers (`Development Status :: 7 - Inactive`)
+- https://docs.github.com/en/rest/repos/repos — GitHub REST API, get a repository: the `archived` flag
+- https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api — GitHub REST API rate limits: 60 requests an hour unauthenticated, so a large run turns `archived` UNASSESSABLE instead of failing
+- https://code.claude.com/docs/en/hooks — Claude Code hooks reference: the PreToolUse input (tool_name, tool_input), hookSpecificOutput.permissionDecision allow/deny/ask/defer, exit-code semantics (only exit 2 blocks; other failures and timeouts are non-blocking), `onFailure`, and "staying silent doesn't approve it"
 
 ## React Native (`react-native-security`)
 - https://reactnative.dev/docs/security — official RN security guide
