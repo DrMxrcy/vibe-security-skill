@@ -1,0 +1,23 @@
+SOURCES.md
+  s_fbc496dffa0e96::t_880a669ccf923e 293-295,680
+skills/ci-cd-security/SKILL.md
+  s_fbc496dffa0e96::t_0e51afb544c72c 897
+skills/supply-chain/references/package-health.md
+  s_fbc496dffa0e96::t_3ebf9964e4a7cb 159-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "911d13c60888d16a316723a27e5aa5431aad7e80",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
