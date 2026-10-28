@@ -1,0 +1,49 @@
+.roadmap/config.json
+  s_fbc496dffa0e96::t_69cec3f08327c8 783-784,792-794,802-804,812-814,822-824,832-834,842-844,852-854
+  s_fbc496dffa0e96::t_57bc63c13cd03c 4,785-791,795-801,805-811,815-821,825-831,835-841,845-851
+  s_fbc496dffa0e96::t_f395eab38e1fea 855
+.roadmap/plans/083-add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks.md
+  s_fbc496dffa0e96::t_69cec3f08327c8 14-16,19-21,24-25,28-30
+  s_fbc496dffa0e96::t_57bc63c13cd03c 1-13,17-18,22-23,26-27
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_57bc63c13cd03c 5-11,16-19
+.roadmap/plans/082-add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam.md
+  s_fbc496dffa0e96::t_57bc63c13cd03c 1-13,18-19,23-24,27-28
+  s_fbc496dffa0e96::t_69cec3f08327c8 14-17,20-22,25-26,29-30
+.roadmap/plans/079-tighten-audit-finding-quality-dismissal-tests-severity-rubric-and-dismissed-table.md
+  s_fbc496dffa0e96::t_69cec3f08327c8 14-17,20-21,24-25,28-30
+  s_fbc496dffa0e96::t_57bc63c13cd03c 1-13,18-19,22-23,26-27
+ROADMAP.md
+  s_fbc496dffa0e96::t_57bc63c13cd03c 52-55,57-61
+.roadmap/plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md
+  s_fbc496dffa0e96::t_57bc63c13cd03c 1-13,19-20,24-25,28-29
+  s_fbc496dffa0e96::t_69cec3f08327c8 14-18,21-23,26-27,30-31
+.roadmap/plans/080-make-pr-diff-audits-history-aware-and-recon-an-entry-point-inventory.md
+  s_fbc496dffa0e96::t_57bc63c13cd03c 1-13,17-18,21-22,25-26
+  s_fbc496dffa0e96::t_69cec3f08327c8 14-16,19-20,23-24,27-28
+CHANGELOG.md
+  s_fbc496dffa0e96::t_57bc63c13cd03c 3-6
+  s_fbc496dffa0e96::t_2533b33f09bbdf 7
+.roadmap/plans/078-add-an-eval-suite-with-graders-decoys-and-trigger-tests-for-the-skills.md
+  s_fbc496dffa0e96::t_57bc63c13cd03c 1-13,19-20,24-25,28-29
+  s_fbc496dffa0e96::t_69cec3f08327c8 14-18,21-23,26-27,30-32
+.roadmap/plans/084-add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns.md
+  s_fbc496dffa0e96::t_69cec3f08327c8 14-17,20-21,24-25,28-29
+  s_fbc496dffa0e96::t_57bc63c13cd03c 1-13,18-19,22-23,26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5731684e0e7de309de1ce0185e3153ae76d41baa",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
