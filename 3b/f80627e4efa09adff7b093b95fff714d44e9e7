@@ -1,0 +1,41 @@
+skills/audit/references/model-file.md
+  s_fbc496dffa0e96::t_06c428fcb628a3 1-229
+skills/audit/SKILL.md
+  s_fbc496dffa0e96::t_06c428fcb628a3 60-69,121-124,155-172,200-211,252-266,562-564,566-569,574-581,583,587-617,619-648,666-670,674-680,693-694,711-712,714-716,724-728,787-788,792,794-796,801-815,820,838-845,876-882,897-904
+skills/api-surface/SKILL.md
+  s_fbc496dffa0e96::t_06c428fcb628a3 98-100
+skills/audit/references/methodology.md
+  s_fbc496dffa0e96::t_06c428fcb628a3 1,4-10,25-27,39-53,262,325-326,336-339,345-586
+.roadmap/config.json
+  s_fbc496dffa0e96::t_b38fa674d7de6e 881
+.roadmap/plans/079-tighten-audit-finding-quality-dismissal-tests-severity-rubric-and-dismissed-table.md
+  s_fbc496dffa0e96::t_0e32c51c5de52c 6,28-33
+.roadmap/plans/080-make-pr-diff-audits-history-aware-and-recon-an-entry-point-inventory.md
+  s_fbc496dffa0e96::t_2583a42ef94ba9 6,27-30
+.roadmap/plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md
+  s_fbc496dffa0e96::t_20d7352a44fb38 6,30-33
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_8381dddf5598dc 17-19
+README.md
+  s_fbc496dffa0e96::t_465e74157ba445 50-51,56
+ROADMAP.md
+  s_fbc496dffa0e96::t_5f6b9b202dd63e 60,62-64
+SOURCES.md
+  s_fbc496dffa0e96::t_05d00d53c9a4d2 1072-1080
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3bf80627e4efa09adff7b093b95fff714d44e9e7",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
