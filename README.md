@@ -105,6 +105,8 @@ For this repo itself, `advisory-watch.yml` opens an issue for each new incident 
 in a covered stack, and `copilot-dispatch.yml` hands a capped number of them to the Copilot
 coding agent for a reviewed PR (see the maintainers section of `docs/monitoring.md`).
 
+The skills have an eval suite in `evals/` (decoys, safe code, real bugs, and fire/no-fire trigger cases): `python3 scripts/test-graders.py` checks its graders for free, and `evals/README.md` explains the paid `claude plugin eval` runs.
+
 ## Why a security plugin for AI-generated code
 
 AI assistants reliably get a recurring set of security patterns wrong, which leads to real breaches: stolen API keys, drained billing accounts, and fully exposed databases. The core principle running through every skill: **never trust the client.** Every price, user ID, role, subscription status, and rate-limit counter must be validated or enforced server-side.

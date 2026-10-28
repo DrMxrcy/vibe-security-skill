@@ -71,6 +71,61 @@ If a check reports something that is actually fine, add it to `URL_ALLOWLIST` or
 `PLACEHOLDER_PATTERNS` in the script **with a comment explaining why**. False positives are the
 real threat to a checker like this: once people learn to ignore it, it stops working.
 
+## Evals: the skill-change gate
+
+`evals/` holds cases that check whether the skills fire when they should, stay quiet when they
+should, and keep to the false-positive rules they state. How it works, how to add a case, and the
+grader formats are in [`evals/README.md`](evals/README.md).
+
+**Any PR that edits a grader or a case** must pass the free self-test (no network, no model, no
+API key):
+
+```bash
+python3 scripts/test-graders.py
+python3 -m unittest discover -s scripts/tests
+```
+
+Nothing enforces this yet: no CI workflow runs the self-test, so run it before you push and say in
+the PR that it passed. A maintainer who wants it enforced can add that same pair of commands to a
+CI job. It needs only Python 3 and makes no network calls.
+
+**Any PR that changes a skill's `SKILL.md`, its frontmatter `description`, or its `references/`**
+also runs the cases tagged with that skill, plus the trigger cases when the description changed,
+and reports the results in the PR:
+
+```bash
+claude plugin eval . --tag <skill-name> --judge-model sonnet --runs 1 --no-publish --max-cost-usd 5 --threshold 0
+claude plugin eval . --tag trigger --runs 1 --no-publish --threshold 0   # when a description changed
+```
+
+Know what these commands cover before you rely on them:
+
+- **Most skills have no case yet.** 10 of the 40 skills are tagged on at least one case (`audit`,
+  `auth`, `data-access`, `database`, `deployment`, `docker-security`, `framework-versions`,
+  `payments`, `secrets`, `web-vulns`). For any other skill, `--tag <skill-name>` selects nothing and
+  runs nothing. Say so in the PR. Adding a case for that skill is the real fix.
+- **The exit code is not the verdict.** `--threshold` defaults to 1.0, so without `--threshold 0`
+  the command exits 1 whenever any case scores below a perfect 1.0, and llm-judged cases often do.
+  Report the per-case scores.
+- **Use the Sonnet judge for review cases.** `--judge-model` defaults to haiku. In every
+  non-trigger case the llm grader carries the most weight (2, against 1 for each regex tripwire),
+  so the judge model moves the score more than anything else. Trigger cases have no llm grader, so
+  the judge doesn't matter for the second command.
+- **Fire cases read through WITH.** The two `fire` trigger cases score whether the skill loaded
+  (`arm: both`), so the no-plugin arm fails them by design and their Δ should be positive.
+
+In the PR description:
+
+- the commit the numbers came from, and the model;
+- one row per case with its WITH, W/OUT and Δ scores (from `aggregates` in the `--json` output);
+- **any case that scores lower than it did on `main`, or lower with the plugin than without it,
+  named with the reason.** A regression you explain can be judged. A regression you hide can't.
+
+These runs cost real money on your own account (cents for trigger cases, more for review cases),
+so they are not in CI. If you can't run them, say so in the PR and a maintainer will. A change
+that makes a case's expected answer wrong should update that case's README citation in the same
+PR. The self-test fails when a cited phrase disappears from the skill.
+
 ## Code of Conduct
 
 Be kind, be constructive, be helpful. We're all here to make vibe-coded apps safer.

@@ -20,3 +20,6 @@ firebase-debug.log
 # Node
 node_modules/
 __pycache__/
+
+# Eval run output (claude plugin eval); never committed
+evals/results/

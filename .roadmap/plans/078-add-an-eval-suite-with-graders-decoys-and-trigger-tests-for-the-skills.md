@@ -3,7 +3,7 @@ id: 78
 title: Add an eval suite with graders, decoys and trigger tests for the skills
 type: feature
 version: 3.15.0
-status: planned
+status: done
 created: 2026-10-28
 ---
 
@@ -27,6 +27,9 @@ created: 2026-10-28
 - **Fails if:** a case's expected answer cannot be derived from the skills' own text, or the suite needs an API key to run its self-test.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Grader format, scripts/test-graders.py and its unit tests (no model calls) -> target: scripts/test-graders.py, scripts/tests/test_graders.py, evals/README.md
-- [ ] Step 2: Seed the decoy, safe-code, conditional-risk and real-bug cases with graders -> target: evals/
-- [ ] Step 3: Trigger fire/not-fire cases; CONTRIBUTING gate and run instructions; confirm evals/ is not shipped -> target: evals/, CONTRIBUTING.md, README.md
+- [x] Step 1: Grader format, scripts/test-graders.py and its unit tests (no model calls) -> target: scripts/test-graders.py, scripts/tests/test_graders.py, evals/README.md
+  > evidence: scripts/test-graders.py: eval suite OK 16 cases/45 graders/351 examples; unittest discover scripts/tests: 103 tests OK; deliberate-breakage tests caught; node RegExp vs Python: 268 texts, 0 diffs; claude plugin eval . --max-cost-usd 0 loads all 16 cases; verifier: PARTIAL, 8 findings, 8 acted on (2026-10-28)
+- [x] Step 2: Seed the decoy, safe-code, conditional-risk and real-bug cases with graders -> target: evals/
+  > evidence: 16 cases (5 decoys, safe-code, conditional-risk, 4 real bugs); expected answers cite skill lines (citation check passes); reviewer attack set 39/80 -> 7/80 wrong verdicts (remaining 7 were mis-recorded wants); one paid run ($0.081) proved case format (2026-10-28)
+- [x] Step 3: Trigger fire/not-fire cases; CONTRIBUTING gate and run instructions; confirm evals/ is not shipped -> target: evals/, CONTRIBUTING.md, README.md
+  > evidence: trigger cases: 2 fire (arm: both, enforced by self-test) + 3 no-fire; CONTRIBUTING gate documents scope (10/40 skills tagged), threshold 1.0, no CI by default; evals/ not loaded as skills (installs copy it inert, documented) (2026-10-28)

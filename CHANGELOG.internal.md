@@ -13,7 +13,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ✨ New
 - (pending) New data-integrity skill: races, isolation, idempotency, retry and queue abuse, framed as attacker-reachable bugs.
-- (pending) Add an eval suite with graders, decoys and trigger tests for the skills
+- Add an eval suite with graders, decoys and trigger tests for the skills
 - (pending) Tighten audit finding quality: dismissal tests, severity rubric and dismissed table
 - (pending) Make PR-diff audits history-aware and recon an entry-point inventory
 - (pending) Add a .secaudit/model.md convention for exposure, invariants and accepted risks
