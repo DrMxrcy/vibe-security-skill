@@ -302,7 +302,7 @@ CREATE POLICY msgs_tenant ON messages TO app_rt
 
 USING and WITH CHECK both treat NULL as not-true: a USING expression that is "false or null" hides
 the row; a WITH CHECK that is "false or null" raises an error. Always give write policies a
-`WITH CHECK` (or rely on the implicit copy of `USING` for `FOR ALL`) so an insert cannot name
+`WITH CHECK` (or rely on the implicit copy of `USING` for `FOR UPDATE` and `FOR ALL`) so an insert cannot name
 another community. Cross-tenant workers (backups, fan-out, billing) get their own role and an
 explicit policy, never "context unset means all rows".
 

@@ -54,22 +54,45 @@ CREATE POLICY "Users can view own data" ON public.documents
   FOR SELECT TO authenticated USING ((SELECT auth.uid()) = user_id);
 ```
 
-### Missing WITH CHECK
+### WITH CHECK Gaps
 
-Always include `WITH CHECK` on INSERT and UPDATE policies. Without it, a user can reassign row
-ownership or insert rows as another user:
+`WITH CHECK` decides which *new or changed* row versions a policy accepts; `USING` decides which
+existing rows it can see. Know what the defaults do before you flag a policy:
+
+- **UPDATE and ALL:** if `WITH CHECK` is omitted, PostgreSQL applies the `USING` expression to the
+  new row too. A policy like `FOR UPDATE USING (auth.uid() = user_id)` already stops a user
+  reassigning `user_id` to someone else (the statement fails with `new row violates row-level
+  security policy`). Writing `WITH CHECK` explicitly is still good practice, and it is required
+  when the post-update row must satisfy something stricter than the pre-update row.
+- **INSERT:** an INSERT policy cannot have `USING`. With no `WITH CHECK` at all it allows no
+  inserts. The real INSERT footgun is a check that does not pin the owner column.
+
+The holes to flag are an over-broad expression, not a missing clause:
 
 ```sql
--- BAD: user can UPDATE user_id to someone else's ID
+-- BAD: WITH CHECK (true) accepts any new row, so the owner column can be set to anyone
 CREATE POLICY "Users can update tasks" ON public.tasks
-  FOR UPDATE TO authenticated USING ((SELECT auth.uid()) = user_id);
+  FOR UPDATE TO authenticated
+  USING ((SELECT auth.uid()) = user_id)
+  WITH CHECK (true);
 
--- GOOD: WITH CHECK prevents changing user_id
+-- BAD: INSERT check that never mentions the owner, so a user can insert rows as someone else
+CREATE POLICY "Users can add tasks" ON public.tasks
+  FOR INSERT TO authenticated WITH CHECK (title IS NOT NULL);
+
+-- GOOD: pin the owner on every write path
+CREATE POLICY "Users can add tasks" ON public.tasks
+  FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) = user_id);
 CREATE POLICY "Users can update tasks" ON public.tasks
   FOR UPDATE TO authenticated
   USING ((SELECT auth.uid()) = user_id)
   WITH CHECK ((SELECT auth.uid()) = user_id);
 ```
+
+Also flag `USING (true)` on an UPDATE policy: with `WITH CHECK` omitted it is used for both, so any
+row can be changed to anything. Behaviour verified on PostgreSQL 17 as a non-owner role with row
+security enabled; Supabase's `authenticated` role runs in the same engine. Source:
+<https://www.postgresql.org/docs/current/sql-createpolicy.html> (UPDATE and ALL sections).
 
 ### Sensitive Fields on User-Accessible Tables
 
@@ -225,6 +248,7 @@ Supabase uses GoTrue for authentication. Watch for:
 
 ## Sources
 
+- https://www.postgresql.org/docs/current/sql-createpolicy.html -- USING is reused as WITH CHECK when omitted (UPDATE, ALL); INSERT policies take WITH CHECK only
 - https://supabase.com/docs/guides/database/postgres/row-level-security -- RLS must be enabled on exposed tables
 - https://supabase.com/docs/guides/getting-started/api-keys -- publishable vs secret keys (BYPASSRLS)
 - https://supabase.com/docs/guides/functions/auth -- Edge Functions JWT verification
