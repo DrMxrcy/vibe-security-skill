@@ -122,6 +122,7 @@ and bind the ciphertext to its tenant (`secaudit:cryptography` §9).
 timestamp at all (§2, §6–8) — the only replay defense available is treating the delivery as a no-op
 the second time you see its id. Record the id with a unique constraint before doing anything
 side-effecting; a duplicate insert failing is your idempotency check.
+When the handler's effect is a write to your own database, insert the delivery id inside that write's transaction rather than committing it first: an id committed on its own before a crash makes the redelivery a no-op and the event is lost (`secaudit:data-integrity` §3, §5).
 
 ```ts
 const seen = await db.webhookEvent.createMany({ data: [{ id: deliveryId }], skipDuplicates: true });
@@ -548,6 +549,7 @@ as triggering that skill, not this one.
   credential: env-var hygiene and what to do once one leaks.
 - `secaudit:rate-limiting` — a webhook endpoint is still a public POST route; cap retries/abuse the
   same as any other unauthenticated-until-verified surface.
+- `secaudit:data-integrity` — the general idempotency-key pattern (claim by insert before the side effect, same key + different body rejected, per-user scope, release or lease on failure, expiry) and at-least-once consumers that dedupe in the same transaction as the effect.
 
 ## Sources
 

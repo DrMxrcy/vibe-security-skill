@@ -8,9 +8,9 @@ No Critical or High findings. Low/informational hardening notes (rate limits, he
 
 ## Derived from our own skills
 
-- skills/audit/SKILL.md:548 — "- Report only genuine security issues. Do not nitpick style or non-security concerns."
-- skills/audit/SKILL.md:549 — "- **No speculative findings.** Report a vulnerability only if you actually read the code that"
-- skills/audit/SKILL.md:636 — "Don't pad the report with"
+- skills/audit/SKILL.md:551 — "- Report only genuine security issues. Do not nitpick style or non-security concerns."
+- skills/audit/SKILL.md:552 — "- **No speculative findings.** Report a vulnerability only if you actually read the code that"
+- skills/audit/SKILL.md:639 — "Don't pad the report with"
 - skills/auth/SKILL.md:48 — "Always verify auth again in **every** server-side entry point:"
 
 ## Graders

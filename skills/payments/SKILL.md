@@ -103,6 +103,8 @@ const seen = await db.webhookEvent.createMany({
 if (seen.count === 0) return new Response('ok');   // already processed
 ```
 
+For idempotency on your own endpoints (client retries of checkout or top-up) and for passing an idempotency key on your outbound Stripe calls, see `secaudit:data-integrity` §3; for credits or balances granted by the webhook, the grant itself must be race-safe (§1).
+
 Also do not assume ordering — Stripe explicitly does not guarantee it, so a handler that requires
 `customer.subscription.created` before `invoice.paid` will eventually be wrong.
 

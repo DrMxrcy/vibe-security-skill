@@ -100,7 +100,7 @@ claude plugin eval . --tag trigger --runs 1 --no-publish --threshold 0   # when 
 
 Know what these commands cover before you rely on them:
 
-- **Most skills have no case yet.** 10 of the 41 skills are tagged on at least one case (`audit`,
+- **Most skills have no case yet.** 10 of the 42 skills are tagged on at least one case (`audit`,
   `auth`, `data-access`, `database`, `deployment`, `docker-security`, `framework-versions`,
   `payments`, `secrets`, `web-vulns`). For any other skill, `--tag <skill-name>` selects nothing and
   runs nothing. Say so in the PR. Adding a case for that skill is the real fix.

@@ -1,6 +1,6 @@
 {
   "project": "Secaudit",
-  "currentVersion": "3.15.0",
+  "currentVersion": "3.16.0",
   "nextId": 85,
   "items": [
     {
@@ -877,9 +877,10 @@
     "3.12.1": "2026-10-20",
     "3.13.0": "2026-10-20",
     "3.14.0": "2026-10-23",
-    "3.16.0": "2026-10-28"
+    "3.16.0": "2026-10-28",
+    "3.15.0": "2026-10-28"
   },
-  "last_seen_sha": "911d13c60888d16a316723a27e5aa5431aad7e80",
+  "last_seen_sha": "28746e5579a34b2fc1132b7c610ebeed012b1580",
   "releaseNotes": {
     "3.14.0": "New PHP security checks, including the PHP2Shell remote code execution flaw. New checks for the Node2Shell Brotli flaw and for Node versions that no longer get security fixes. Storybook development servers are now checked for the code-injection flaw disclosed this week. The dependency monitor can optionally cross-check live security incidents too, including ones that vulnerability databases haven't picked up yet."
   }

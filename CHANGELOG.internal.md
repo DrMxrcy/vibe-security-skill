@@ -9,10 +9,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Add a package-health script, rubric and optional pre-install and secret-write hooks
 - Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns
 
-## v3.15.0 — (in progress)
+## v3.15.0 — 2026-10-28
 
 ### ✨ New
-- (pending) New data-integrity skill: races, isolation, idempotency, retry and queue abuse, framed as attacker-reachable bugs.
+- New data-integrity skill: races, isolation, idempotency, retry and queue abuse, framed as attacker-reachable bugs.
 - Add an eval suite with graders, decoys and trigger tests for the skills
 - Tighten audit finding quality: dismissal tests, severity rubric and dismissed table
 - Make PR-diff audits history-aware and recon an entry-point inventory

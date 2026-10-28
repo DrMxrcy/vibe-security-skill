@@ -29,6 +29,8 @@ Every one of these endpoints needs rate limiting. AI assistants almost never add
 - **Realtime connections** — WebSocket/SSE connect attempts, open-connection counts and inbound
   message rates (see `secaudit:realtime-security`).
 
+Retry loops, poison messages and cache stampedes multiply load without any client sending more requests; see `secaudit:data-integrity` §4 and §6.
+
 ## Don't Store Rate Limits in Public Tables
 
 If rate limit counters live in a Supabase public table, users can reset their own counters via the

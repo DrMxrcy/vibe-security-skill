@@ -5,7 +5,7 @@
 ### ✨ New
 - New checks for infrastructure-as-code: public storage buckets, open firewall rules, wildcard cloud permissions and secrets in Terraform files.
 
-## v3.15.0 — (in progress)
+## v3.15.0 — 2026-10-28
 
 _Plus behind-the-scenes performance and reliability work._
 

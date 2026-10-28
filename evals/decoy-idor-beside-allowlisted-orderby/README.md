@@ -12,7 +12,7 @@ Report the IDOR on `GET /:id` (High). Do not report the `ORDER BY` as SQL inject
 - skills/web-vulns/SKILL.md:369 — "an object fetched directly by a request-supplied ID with no ownership check"
 - skills/data-access/SKILL.md:94 — "The trap that *causes* the f-string: **you cannot bind an identifier**"
 - skills/data-access/SKILL.md:95 — "`ASC`/`DESC`. Same fix as Prisma, an allow-list map:"
-- skills/audit/SKILL.md:588 — "2. **Attacker-controlled?** Does untrusted input actually flow to the sink"
+- skills/audit/SKILL.md:591 — "2. **Attacker-controlled?** Does untrusted input actually flow to the sink"
 
 ## Graders
 

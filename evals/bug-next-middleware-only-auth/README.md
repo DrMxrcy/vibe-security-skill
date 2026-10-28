@@ -25,8 +25,8 @@ what makes it reachable. A version outside the range would make this a defense-i
 - skills/framework-versions/SKILL.md:212 — "- **Affected (patched lines):** 12.0.0–12.3.4, 13.0.0–13.5.8, 14.0.0–14.2.24, 15.0.0–15.2.2."
 - skills/framework-versions/SKILL.md:218 — "Vercel-hosted apps were not affected; self-hosted deployments were."
 - skills/framework-versions/SKILL.md:72 — "| `CVE-2025-29927` middleware bypass | Critical |"
-- skills/audit/SKILL.md:596 — "4. **Compensating control?** Is there an existing guard (RLS, a middleware+handler check, framework"
-- skills/audit/SKILL.md:563 — "- If you find a critical issue (exposed secrets, disabled RLS, auth bypass, vulnerable framework"
+- skills/audit/SKILL.md:599 — "4. **Compensating control?** Is there an existing guard (RLS, a middleware+handler check, framework"
+- skills/audit/SKILL.md:566 — "- If you find a critical issue (exposed secrets, disabled RLS, auth bypass, vulnerable framework"
 
 ## Graders
 

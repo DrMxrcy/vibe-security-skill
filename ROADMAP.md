@@ -18,7 +18,7 @@
 - Per-check vulnerable/benign fixtures as regression tests for grep heuristics (UnitOne tests/fixtures, Google expectations.md pattern)
 <!-- Free-form. Drop loose ideas here; scripts never touch this region. -->
 <!-- roadmap:auto:start -->
-**Current version: v3.15.0**
+**Current version: v3.16.0**
 
 ## 📊 Versions
 
@@ -56,12 +56,7 @@
 
 ### [x] v3.14.0 — 100% · 5 items · shipped 2026-10-23 ([history](CHANGELOG.internal.md))
 
-### [ ] v3.15.0 — 77%
-- [x] **#78 Add an eval suite with graders, decoys and trigger tests for the skills** `feature` — 100% ([plan](.roadmap/plans/078-add-an-eval-suite-with-graders-decoys-and-trigger-tests-for-the-skills.md))
-- [x] **#79 Tighten audit finding quality: dismissal tests, severity rubric and dismissed table** `feature` — 100% ([plan](.roadmap/plans/079-tighten-audit-finding-quality-dismissal-tests-severity-rubric-and-dismissed-table.md))
-- [x] **#80 Make PR-diff audits history-aware and recon an entry-point inventory** `feature` — 100% ([plan](.roadmap/plans/080-make-pr-diff-audits-history-aware-and-recon-an-entry-point-inventory.md))
-- [x] **#81 Add a .secaudit/model.md convention for exposure, invariants and accepted risks** `feature` — 100% ([plan](.roadmap/plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md))
-- [ ] **#77 Add a data-integrity skill for concurrency, retry and idempotency abuse** `feature` — 0% ([plan](.roadmap/plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md))
+### [x] v3.15.0 — 100% · 5 items · shipped 2026-10-28 ([history](CHANGELOG.internal.md))
 
 ### [x] v3.16.0 — 100%
 - [x] **#82 Add an iac-security skill for Terraform, CloudFormation and cloud IAM** `feature` — 100% ([plan](.roadmap/plans/082-add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam.md))

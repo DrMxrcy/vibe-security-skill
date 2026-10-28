@@ -1005,6 +1005,48 @@ Section added and sourced 2026-10-23; the file-wide "Last verified" date above p
 - https://docs.turso.tech/cli/db/tokens/create — --read-only and --expiration token flags
 - https://developers.cloudflare.com/d1/worker-api/prepared-statements/ — D1 prepare().bind()
 
+## Data integrity (`data-integrity`)
+Section added and sourced 2026-10-28; the file-wide "Last verified" date above predates it and does not cover it. Database behaviours were also run (PostgreSQL 17.11 via `postgres:17`, SQLite 3.54.1, 20 parallel requests).
+- https://www.postgresql.org/docs/current/transaction-iso.html — Read Committed default; UPDATE re-evaluates WHERE on the updated row; Repeatable Read / Serializable failures (SQLSTATE 40001) and retrying the whole transaction
+- https://www.postgresql.org/docs/current/explicit-locking.html — FOR UPDATE semantics; deadlock detection; consistent lock order
+- https://www.postgresql.org/docs/current/applevel-consistency.html — business rules are very difficult to enforce under Read Committed; Serializable or explicit locks
+- https://www.postgresql.org/docs/current/errcodes-appendix.html — 40001, 40P01, 23505, 25006; match on the code, not the message
+- https://www.postgresql.org/docs/current/sql-select.html — NOWAIT / SKIP LOCKED; SKIP LOCKED for queue-like tables
+- https://www.postgresql.org/docs/current/sql-insert.html — ON CONFLICT DO NOTHING; RETURNING only for inserted/updated rows
+- https://www.postgresql.org/docs/current/hot-standby.html — standby eventually consistent; read-only; no SELECT FOR UPDATE; no Serializable
+- https://www.postgresql.org/docs/current/runtime-config-wal.html — synchronous_commit remote_apply
+- https://www.sqlite.org/isolation.html — serialized writers; WAL snapshot isolation; SQLITE_BUSY_SNAPSHOT; BEGIN IMMEDIATE
+- https://www.sqlite.org/lang_transaction.html — DEFERRED default; read-to-write upgrade fails with SQLITE_BUSY
+- https://docs.python.org/3/library/sqlite3.html — legacy implicit transactions only before INSERT/UPDATE/DELETE/REPLACE; autocommit (3.12+)
+- https://docs.djangoproject.com/en/6.1/ref/models/querysets/ — select_for_update: TransactionManagementError in autocommit; no effect on SQLite
+- https://docs.djangoproject.com/en/6.1/ref/databases/ — SQLite transaction_mode IMMEDIATE
+- https://orm.drizzle.team/docs/read-replicas — withReplicas routing; $primary
+- https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/ — Idempotency-Key Internet-Draft -08 (not an RFC): 400 / 422 / 409, expiry policy, fingerprints
+- https://docs.stripe.com/api/idempotent_requests — stored first response; parameter mismatch errors; v1 keys pruned after at least 24 hours
+- https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter — AWS Builders' Library: 243x retry amplification, retry at one layer, jitter, retry token bucket, idempotency for side-effecting APIs
+- https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html — DLQ and maxReceiveCount
+- https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html — at-least-once delivery
+- https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html — visibility timeout expiry re-delivers; no duplicate-free guarantee
+- https://redis.io/docs/latest/commands/set/ — SET NX / PX; simple lock pattern; Redlock pointer
+- https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/ — SIGTERM, 30 s default grace, SIGKILL
+- https://cwe.mitre.org/data/definitions/362.html — CWE-362 race condition
+- https://cwe.mitre.org/data/definitions/367.html — CWE-367 TOCTOU
+- https://top10.owasp.org/2025/A06_2025-Insecure_Design/ — A06:2025, where race and business-logic findings land
+- https://docs.djangoproject.com/en/6.1/topics/db/multi-db/ — db_for_read routers; QuerySet.using() overrides the router
+- https://www.prisma.io/docs/orm/v7/prisma-client/queries/transactions — Prisma 7 $transaction isolationLevel; retry P2034
+- https://www.prisma.io/docs/orm/fundamentals/transactions — Prisma 8 db.transaction: no isolationLevel option; sqlState 40001/40P01; no automatic retry
+- https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html — InnoDB default REPEATABLE READ (MySQL behaviour not run)
+- https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html — locking reads FOR SHARE / FOR UPDATE
+- https://docs.convex.dev/functions/mutation-functions — Convex mutations run transactionally
+- https://docs.convex.dev/database/advanced/occ — Convex OCC re-runs conflicting mutations; serializable
+- https://firebase.google.com/docs/firestore/manage-data/transactions — transaction function re-run on concurrent edit
+- https://www.mongodb.com/docs/manual/core/write-operations-atomicity/ — single-document atomicity; guard in the update filter
+- https://github.com/redis/ioredis — positional SET options, eval
+- https://upstash.com/docs/redis/sdks/ts/commands/string/set — options object nx / px / ex
+- https://github.com/litl/backoff/blob/master/backoff/_decorator.py — max_tries / max_time default None
+- https://tenacity.readthedocs.io/en/latest/ — stop / wait / retry_if_exception_type; retries forever by default
+- https://requests.readthedocs.io/en/latest/api/#exceptions — requests.ConnectionError / Timeout
+
 ## Web vulnerabilities (`web-vulns`)
 - https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html — XSS
 - https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html — DOM XSS

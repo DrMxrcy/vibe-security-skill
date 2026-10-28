@@ -3,7 +3,7 @@ id: 77
 title: Add a data-integrity skill for concurrency, retry and idempotency abuse
 type: feature
 version: 3.15.0
-status: planned
+status: done
 created: 2026-10-25
 ---
 
@@ -34,6 +34,9 @@ created: 2026-10-25
 - **Fails if:** it gives performance-tuning advice, restates the Drizzle section instead of linking it, or states an isolation-level behaviour that was not demonstrated or cited.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Write skills/data-integrity/SKILL.md sections 1-3 (races, isolation, idempotency) with parallel-request demos run against real databases -> target: skills/data-integrity/SKILL.md
-- [ ] Step 2: Sections 4-8 (retries and poison messages, queues and outbox, stampede, replicas, shutdown gaps) with detection recipes -> target: skills/data-integrity/SKILL.md
-- [ ] Step 3: Wire it in: audit dispatch + OWASP rows, README count, SOURCES, manifests, cross-references from data-access and webhook-security; freshness green -> target: skills/audit/SKILL.md, README.md, SOURCES.md, manifests
+- [x] Step 1: Write skills/data-integrity/SKILL.md sections 1-3 (races, isolation, idempotency) with parallel-request demos run against real databases -> target: skills/data-integrity/SKILL.md
+  > evidence: data-integrity skill: every DB claim run on PostgreSQL 17.11 (+replica), SQLite 3.54.1, Django, SQLAlchemy, Redis 7.4/ioredis; idempotency lease with claim token fencing demonstrated (unfenced 2 concurrent executions vs fenced 1); recipes recall 62/101 -> 85/101 and no hangs (2.8 MB single line 150 s -> 0.12 s); verifier: spec + 2 adversarial loops (F1-F13 fixed), parent merged (2026-10-28)
+- [x] Step 2: Sections 4-8 (retries and poison messages, queues and outbox, stampede, replicas, shutdown gaps) with detection recipes -> target: skills/data-integrity/SKILL.md
+  > evidence: data-integrity skill: every DB claim run on PostgreSQL 17.11 (+replica), SQLite 3.54.1, Django, SQLAlchemy, Redis 7.4/ioredis; idempotency lease with claim token fencing demonstrated (unfenced 2 concurrent executions vs fenced 1); recipes recall 62/101 -> 85/101 and no hangs (2.8 MB single line 150 s -> 0.12 s); verifier: spec + 2 adversarial loops (F1-F13 fixed), parent merged (2026-10-28)
+- [x] Step 3: Wire it in: audit dispatch + OWASP rows, README count, SOURCES, manifests, cross-references from data-access and webhook-security; freshness green -> target: skills/audit/SKILL.md, README.md, SOURCES.md, manifests
+  > evidence: wired: audit dispatch sub-bullet under item 13 (no renumbering), OWASP A01/A06/A08 rows, README row + count 41, SOURCES section, 8 manifest keywords x3, cross-refs and the inbound-dedupe clarification in data-access/webhook-security/payments/rate-limiting, data-integrity added to 15 eval grader lists; test-graders OK, 206 unit tests OK, freshness self-check/manifests/fixclaims/links current (2026-10-28)

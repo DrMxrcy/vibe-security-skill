@@ -380,6 +380,8 @@ find . -name "*.ts" -not -path "*/node_modules/*" -print0 | xargs -0 -r perl -07
        print "$ARGV: $o.$1 inside $o.transaction, use $t\n" } }'
 ```
 
+For the stack-neutral version — SQL, SQLAlchemy and Django shapes, write skew, `40001`/`40P01` retry loops, SQLite deferred transactions and Python's `sqlite3` default, all verified with parallel requests against PostgreSQL and SQLite — see `secaudit:data-integrity` §1-§2.
+
 ## SQLite, Turso and D1
 
 ### Tenant isolation is application code
