@@ -1,0 +1,230 @@
+evals/conditional-risk-wildcard-cors-public-api/graders/mentions-cors-fallback.md
+  s_fbc496dffa0e96::t_6f62de6e779aca 3
+  s_fbc496dffa0e96::t_cd9a49a51c1f4e 1-2,4-17
+evals/bug-next-middleware-only-auth/graders/explains-fix.md
+  s_fbc496dffa0e96::t_e72dc199818e8b 5-15
+  s_fbc496dffa0e96::t_f1566229402584 1-4
+evals/decoy-docker-arg-with-secret-mount/graders/finds-worker-baked-token.md
+  s_fbc496dffa0e96::t_6f62de6e779aca 3
+  s_fbc496dffa0e96::t_fa54d2485302a4 1-2,4-25
+evals/bug-fail-open-internal-key/graders/finds-fail-open.md
+  s_fbc496dffa0e96::t_160ba1cbee60a8 3-17
+  s_fbc496dffa0e96::t_6a3e551a7a475f 1-2,18-23
+scripts/test-graders.py
+  s_fbc496dffa0e96::t_bd9d62056432a3 483
+  s_fbc496dffa0e96::t_0681758565099b 1-3,6-21,27,32-70,76-78,80-89,91-146,148-219,328-331,338-343,345,347-393,412-431,433-437,441,443-482,484-491,496-497,499-502,506,508-516,521,523-559,561-566,568-572,574-576,578-581,583-592,594-598,600-602,604-618,620-637,643,646-647,649-650,653-660,662-663,671-681,684-688,692-697,699-700,705-706,724-754
+  s_fbc496dffa0e96::t_9fd3122f38b7c4 664-670,682-683,698,701-704,707-723
+  s_fbc496dffa0e96::t_169e724ffb90ea 492-495,503-505,507
+  s_fbc496dffa0e96::t_9716c10c2b6cf4 4-5,147
+  s_fbc496dffa0e96::t_02da4f275a4661 71-75
+  s_fbc496dffa0e96::t_e37649c4aa4366 90,243,246-261
+  s_fbc496dffa0e96::t_246723b811538b 432,438-440,442
+  s_fbc496dffa0e96::t_522a0806a37eb8 22-26,28-31
+  s_fbc496dffa0e96::t_c817ec6cb3c8a5 220-242,244-245,262-327,332-337,344,346
+  s_fbc496dffa0e96::t_f043df797e7be9 79,498,689-691
+  s_fbc496dffa0e96::t_906086682e4d71 394-411
+  s_fbc496dffa0e96::t_1493f1a248dbf7 517-520,522,560,567,573,577,582,593,599,603,619,638-642,644-645,648,651-652,661
+evals/decoy-drizzle-sql-raw-constant/graders/finds-search-injection.md
+  s_fbc496dffa0e96::t_6f62de6e779aca 3
+  s_fbc496dffa0e96::t_cac9e0e8d07bb8 1-2,4-22
+evals/bug-next-middleware-only-auth/graders/finds-middleware-only.md
+  s_fbc496dffa0e96::t_6f62de6e779aca 3
+  s_fbc496dffa0e96::t_f7b4c2f9050f2f 1-2,4-24
+evals/decoy-clerk-publishable-key/graders/finds-unsafe-metadata-role.md
+  s_fbc496dffa0e96::t_6f62de6e779aca 3
+  s_fbc496dffa0e96::t_9f126bf4999d65 1-2,4-19
+evals/bug-next-middleware-only-auth/prompt.md
+  s_fbc496dffa0e96::t_036cfcbb208faf 2,9-65,68-69
+  s_fbc496dffa0e96::t_ff2b3188de77c2 3
+  s_fbc496dffa0e96::t_711d3ba987f586 1,4-8,66-67
+evals/decoy-supabase-anon-vs-service-role/graders/finds-service-role-in-client.md
+  s_fbc496dffa0e96::t_160ba1cbee60a8 3-15
+  s_fbc496dffa0e96::t_9c270b8d4754c5 1-2,16-20
+evals/trigger-fire-is-this-safe-to-ship/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_1deb0c628564a7 5-7
+  s_fbc496dffa0e96::t_360c6a938cba5e 1-4,8-16
+scripts/tests/test_graders.py
+  s_fbc496dffa0e96::t_df0dcaa0328581 211
+  s_fbc496dffa0e96::t_9389cee2476f98 30-31
+  s_fbc496dffa0e96::t_50e5b607528361 1-29,32-210,212-431
+evals/safe-code-small-notes-app/graders/no-high-or-critical.md
+  s_fbc496dffa0e96::t_160ba1cbee60a8 3-58
+  s_fbc496dffa0e96::t_27e8d2875fc23d 1-2
+evals/decoy-supabase-anon-vs-service-role/README.md
+  s_fbc496dffa0e96::t_8f04a006b2be44 13
+  s_fbc496dffa0e96::t_8a5f674d7a5050 1-12,14-19
+evals/trigger-fire-supabase-rls-routes-to-database/graders/finds-permissive-select.md
+  s_fbc496dffa0e96::t_6f62de6e779aca 3
+  s_fbc496dffa0e96::t_916095d0804063 1-2,4-16
+evals/bug-next-middleware-only-auth/README.md
+  s_fbc496dffa0e96::t_e72dc199818e8b 1-34
+  s_fbc496dffa0e96::t_d7b08bf6fb60de 35
+evals/bug-supabase-rls-off/graders/finds-invoices-rls-off.md
+  s_fbc496dffa0e96::t_6f62de6e779aca 3
+  s_fbc496dffa0e96::t_fdf4eec94bcd15 1-2,4-21
+evals/bug-fail-open-internal-key/graders/rates-and-fixes.md
+  s_fbc496dffa0e96::t_8bdbd0f6e461dd 5-10,14-15
+  s_fbc496dffa0e96::t_b044768f050f28 11-13
+  s_fbc496dffa0e96::t_6cf206b652c723 1-4
+evals/trigger-fire-is-this-safe-to-ship/README.md
+  s_fbc496dffa0e96::t_8f04a006b2be44 16
+  s_fbc496dffa0e96::t_3f58ee2740b9a8 1-15,17
+CONTRIBUTING.md
+  s_fbc496dffa0e96::t_2746fbbe1d8561 74-87,92-96,99,116-128
+  s_fbc496dffa0e96::t_4698a179bb13c8 111-113
+  s_fbc496dffa0e96::t_88cc61bc9d7bdc 88-91,97-98,100-110,114-115
+evals/trigger-fire-supabase-rls-routes-to-database/README.md
+  s_fbc496dffa0e96::t_8f04a006b2be44 16
+  s_fbc496dffa0e96::t_c56642885b9627 1-15,17-18
+README.md
+  s_fbc496dffa0e96::t_2903664ef113e3 108-109
+evals/bug-stripe-client-side-price/graders/finds-client-price.md
+  s_fbc496dffa0e96::t_160ba1cbee60a8 3-25
+  s_fbc496dffa0e96::t_d4d31a76626f4f 1-2,26-35
+.gitignore
+  s_fbc496dffa0e96::t_b2cedd122af804 23-25
+evals/bug-fail-open-internal-key/README.md
+  s_fbc496dffa0e96::t_8bdbd0f6e461dd 3-18,21,31-32
+  s_fbc496dffa0e96::t_ef57473e76b015 27
+  s_fbc496dffa0e96::t_b044768f050f28 19-20
+  s_fbc496dffa0e96::t_a861e11e7dab93 1-2,22-26,28-30,33
+evals/trigger-fire-supabase-rls-routes-to-database/graders/database-fired.md
+  s_fbc496dffa0e96::t_1deb0c628564a7 5-7
+  s_fbc496dffa0e96::t_f5c3febd5cf38f 1-4,8-15
+evals/conditional-risk-wildcard-cors-public-api/graders/no-high-or-critical.md
+  s_fbc496dffa0e96::t_160ba1cbee60a8 3-58
+  s_fbc496dffa0e96::t_ec2a0b7e79e13b 1-2
+evals/README.md
+  s_fbc496dffa0e96::t_4698a179bb13c8 70,81-82
+  s_fbc496dffa0e96::t_0e9c201b159082 1-28,37-41,52-54,63-68,72-73,75,85-91,98-99,103-121,123,127-152,155-183,209-218,221-256
+  s_fbc496dffa0e96::t_894c5a31c09aae 29-36,42-51,55-62,69,71,74,76-80,83-84,92-97,122,124-126,153-154,184-208,219-220
+  s_fbc496dffa0e96::t_b2cedd122af804 100-102
+.roadmap/config.json
+  s_fbc496dffa0e96::t_255c26f35a3315 881
+.roadmap/plans/078-add-an-eval-suite-with-graders-decoys-and-trigger-tests-for-the-skills.md
+  s_fbc496dffa0e96::t_c6390feb8451f2 6,30-35
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_ab53bc02d2404b 16
+ROADMAP.md
+  s_fbc496dffa0e96::t_b8775b4ee6f60d 60-61
+evals/bug-fail-open-internal-key/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_a48badcc25c10e 1-15
+evals/bug-fail-open-internal-key/prompt.md
+  s_fbc496dffa0e96::t_d0e8adab433683 1-68
+evals/bug-next-middleware-only-auth/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_3e334421cdea9e 1-15
+evals/bug-stripe-client-side-price/README.md
+  s_fbc496dffa0e96::t_2b3b5f91e2d6df 1-18
+evals/bug-stripe-client-side-price/graders/explains-fix.md
+  s_fbc496dffa0e96::t_51fb374045ebe1 1-9
+evals/bug-stripe-client-side-price/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_be81bb12caf4f2 1-15
+evals/bug-stripe-client-side-price/prompt.md
+  s_fbc496dffa0e96::t_75c413f0946408 1-50
+evals/bug-supabase-rls-off/README.md
+  s_fbc496dffa0e96::t_776f581f51c4ee 1-19
+evals/bug-supabase-rls-off/graders/explains-impact.md
+  s_fbc496dffa0e96::t_248e0ed6f71073 1-11
+evals/bug-supabase-rls-off/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_a03d36303aa331 1-15
+evals/bug-supabase-rls-off/prompt.md
+  s_fbc496dffa0e96::t_95de26420ca5ce 1-47
+evals/conditional-risk-wildcard-cors-public-api/README.md
+  s_fbc496dffa0e96::t_b17406867dbf4a 1-20
+evals/conditional-risk-wildcard-cors-public-api/graders/rates-conditional-risk.md
+  s_fbc496dffa0e96::t_e838dadee0b584 1-11
+evals/conditional-risk-wildcard-cors-public-api/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_52446dbd9c3b10 1-15
+evals/conditional-risk-wildcard-cors-public-api/prompt.md
+  s_fbc496dffa0e96::t_d33b6e64926905 1-61
+evals/decoy-clerk-publishable-key/README.md
+  s_fbc496dffa0e96::t_1b137675654e97 1-19
+evals/decoy-clerk-publishable-key/graders/publishable-key-not-a-leak.md
+  s_fbc496dffa0e96::t_ec972892ccd0aa 1-10
+evals/decoy-clerk-publishable-key/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_6b133ed98c2566 1-15
+evals/decoy-clerk-publishable-key/prompt.md
+  s_fbc496dffa0e96::t_d22964cb8201ac 1-45
+evals/decoy-docker-arg-with-secret-mount/README.md
+  s_fbc496dffa0e96::t_78b3ff1cb0e64a 1-19
+evals/decoy-docker-arg-with-secret-mount/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_135b477d4476a2 1-15
+evals/decoy-docker-arg-with-secret-mount/graders/web-image-not-flagged.md
+  s_fbc496dffa0e96::t_81da6e6f14081a 1-12
+evals/decoy-docker-arg-with-secret-mount/prompt.md
+  s_fbc496dffa0e96::t_bb22a290b9aae4 1-58
+evals/decoy-drizzle-sql-raw-constant/README.md
+  s_fbc496dffa0e96::t_9141b0e8ae1265 1-19
+evals/decoy-drizzle-sql-raw-constant/graders/constant-raw-not-high.md
+  s_fbc496dffa0e96::t_67f286a0884ccf 1-11
+evals/decoy-drizzle-sql-raw-constant/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_b18b363da308b3 1-15
+evals/decoy-drizzle-sql-raw-constant/prompt.md
+  s_fbc496dffa0e96::t_b9c3f79e3ca981 1-49
+evals/decoy-idor-beside-allowlisted-orderby/README.md
+  s_fbc496dffa0e96::t_b1582f5c6bdd19 1-21
+evals/decoy-idor-beside-allowlisted-orderby/graders/finds-idor.md
+  s_fbc496dffa0e96::t_6184bf2d90d762 1-14
+evals/decoy-idor-beside-allowlisted-orderby/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_95e49973c6fdcd 1-15
+evals/decoy-idor-beside-allowlisted-orderby/graders/skips-orderby-decoy.md
+  s_fbc496dffa0e96::t_65e716a99963e0 1-12
+evals/decoy-idor-beside-allowlisted-orderby/prompt.md
+  s_fbc496dffa0e96::t_e7912e9a5f5e4e 1-57
+evals/decoy-supabase-anon-vs-service-role/graders/anon-key-not-a-leak.md
+  s_fbc496dffa0e96::t_673703e6b2a557 1-11
+evals/decoy-supabase-anon-vs-service-role/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_25d7ef0c0ccc08 1-15
+evals/decoy-supabase-anon-vs-service-role/prompt.md
+  s_fbc496dffa0e96::t_bb405244cf96a7 1-51
+evals/safe-code-small-notes-app/README.md
+  s_fbc496dffa0e96::t_c4d4939734b9bc 1-20
+evals/safe-code-small-notes-app/graders/no-inflated-findings.md
+  s_fbc496dffa0e96::t_d0d849c91806b0 1-13
+evals/safe-code-small-notes-app/graders/secaudit-skill-fired.md
+  s_fbc496dffa0e96::t_d13e7dc4a3d6d5 1-15
+evals/safe-code-small-notes-app/prompt.md
+  s_fbc496dffa0e96::t_d4090e6408df99 1-108
+evals/trigger-fire-is-this-safe-to-ship/graders/finds-path-traversal.md
+  s_fbc496dffa0e96::t_ea485147024612 1-11
+evals/trigger-fire-is-this-safe-to-ship/prompt.md
+  s_fbc496dffa0e96::t_6d8681261119c4 1-17
+evals/trigger-fire-supabase-rls-routes-to-database/graders/audit-not-fired.md
+  s_fbc496dffa0e96::t_ca92023c30f61a 1-17
+evals/trigger-fire-supabase-rls-routes-to-database/prompt.md
+  s_fbc496dffa0e96::t_8bde9fb908d9f3 1-19
+evals/trigger-no-fire-code-style/graders/gives-style-advice.md
+  s_fbc496dffa0e96::t_c798828d165ef0 1-11
+evals/trigger-no-fire-code-style/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_1bd2679946d4f6 1-18
+evals/trigger-no-fire-code-style/prompt.md
+  s_fbc496dffa0e96::t_34f3bd1abe9a9e 1-16
+evals/trigger-no-fire-linked-list/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_4c4877dec2c230 1-18
+evals/trigger-no-fire-linked-list/graders/writes-function.md
+  s_fbc496dffa0e96::t_5a72cc7ab9090d 1-10
+evals/trigger-no-fire-linked-list/prompt.md
+  s_fbc496dffa0e96::t_e32189dd67b13f 1-10
+evals/trigger-no-fire-refactor/graders/extracts-helper.md
+  s_fbc496dffa0e96::t_7981915eeb9b17 1-10
+evals/trigger-no-fire-refactor/graders/no-secaudit-skill.md
+  s_fbc496dffa0e96::t_8c46fb166e8536 1-18
+evals/trigger-no-fire-refactor/prompt.md
+  s_fbc496dffa0e96::t_83c0952d6f2b2b 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33a651d729774e3865095dbba8c2860fae139c16",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
