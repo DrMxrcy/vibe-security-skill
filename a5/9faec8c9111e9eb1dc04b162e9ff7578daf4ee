@@ -1,0 +1,32 @@
+evals/decoy-idor-beside-allowlisted-orderby/README.md
+  s_fbc496dffa0e96::t_5caabff9f0edec 11-12,15
+evals/bug-supabase-rls-off/README.md
+  s_fbc496dffa0e96::t_5caabff9f0edec 13
+evals/bug-next-middleware-only-auth/README.md
+  s_fbc496dffa0e96::t_1f0a95e898dfdc 28
+  s_fbc496dffa0e96::t_5caabff9f0edec 29
+evals/conditional-risk-wildcard-cors-public-api/README.md
+  s_fbc496dffa0e96::t_5caabff9f0edec 11-12
+  s_fbc496dffa0e96::t_1f0a95e898dfdc 13
+evals/safe-code-small-notes-app/README.md
+  s_fbc496dffa0e96::t_1f0a95e898dfdc 13
+  s_fbc496dffa0e96::t_5caabff9f0edec 11-12
+evals/bug-fail-open-internal-key/README.md
+  s_fbc496dffa0e96::t_5caabff9f0edec 24-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a59faec8c9111e9eb1dc04b162e9ff7578daf4ee",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
