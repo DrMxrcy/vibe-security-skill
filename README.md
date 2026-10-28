@@ -47,11 +47,13 @@ Ask naturally and the right skill fires:
 
 The orchestrator skips areas whose technology you do not use. If you have no Stripe, it skips payments; no Firebase, it skips Firebase rules.
 
+To give the audit context it cannot read from code (exposure, invariants, dated accepted risks, narrow exclusions), commit a `.secaudit/model.md`; the format and the rules that stop it hiding findings are in `skills/audit/references/model-file.md`. Every exclusion and accepted risk it applies is printed in the report.
+
 ## Skills
 
 | Skill | Covers |
 |-------|--------|
-| `secaudit:audit` | Orchestrator: runs the full security sweep, dispatches to the domain skills, hunts variants of every confirmed finding, and sweeps for fail-open defaults |
+| `secaudit:audit` | Orchestrator: runs the full security sweep, dispatches to the domain skills, verifies every candidate through five written gates and lists what it dismissed and why, hunts variants of every confirmed finding, sweeps for fail-open defaults, and reviews PR diffs with history (reverted security fixes, blast radius) |
 | `secaudit:framework-versions` | Known-vulnerable framework versions and critical CVEs (Next.js, React, Astro, Hono, Fastify, Koa, Elysia, TanStack Start, Auth.js, Drizzle, Traefik) |
 | `secaudit:secrets` | Hardcoded keys, client-exposed env prefixes, default credentials, `.gitignore` hygiene |
 | `secaudit:database` | Supabase RLS, Firebase Security Rules, storage policies, Edge Functions, the new key model |

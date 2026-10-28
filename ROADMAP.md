@@ -57,11 +57,11 @@
 
 ### [x] v3.14.0 — 100% · 5 items · shipped 2026-10-23 ([history](CHANGELOG.internal.md))
 
-### [ ] v3.15.0 — 23%
+### [ ] v3.15.0 — 77%
 - [x] **#78 Add an eval suite with graders, decoys and trigger tests for the skills** `feature` — 100% ([plan](.roadmap/plans/078-add-an-eval-suite-with-graders-decoys-and-trigger-tests-for-the-skills.md))
-- [ ] **#79 Tighten audit finding quality: dismissal tests, severity rubric and dismissed table** `feature` — 0% ([plan](.roadmap/plans/079-tighten-audit-finding-quality-dismissal-tests-severity-rubric-and-dismissed-table.md))
-- [ ] **#80 Make PR-diff audits history-aware and recon an entry-point inventory** `feature` — 0% ([plan](.roadmap/plans/080-make-pr-diff-audits-history-aware-and-recon-an-entry-point-inventory.md))
-- [ ] **#81 Add a .secaudit/model.md convention for exposure, invariants and accepted risks** `feature` — 0% ([plan](.roadmap/plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md))
+- [x] **#79 Tighten audit finding quality: dismissal tests, severity rubric and dismissed table** `feature` — 100% ([plan](.roadmap/plans/079-tighten-audit-finding-quality-dismissal-tests-severity-rubric-and-dismissed-table.md))
+- [x] **#80 Make PR-diff audits history-aware and recon an entry-point inventory** `feature` — 100% ([plan](.roadmap/plans/080-make-pr-diff-audits-history-aware-and-recon-an-entry-point-inventory.md))
+- [x] **#81 Add a .secaudit/model.md convention for exposure, invariants and accepted risks** `feature` — 100% ([plan](.roadmap/plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md))
 - [ ] **#77 Add a data-integrity skill for concurrency, retry and idempotency abuse** `feature` — 0% ([plan](.roadmap/plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md))
 
 ### [ ] v3.16.0 — 0%

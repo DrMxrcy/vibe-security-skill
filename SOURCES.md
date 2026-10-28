@@ -1069,3 +1069,12 @@ Section added and sourced 2026-10-23; the file-wide "Last verified" date above p
 - https://github.com/trailofbits/skills/tree/main/plugins/insecure-defaults — Trail of Bits insecure-defaults plugin: fallback secrets, fail-open switches, CORS `*`
 - https://docs.fivem.net/docs/scripting-manual/working-with-events/listening-for-events/ — FiveM `source` holds the triggering player; valid only for the initial call
 - https://hono.dev/docs/helpers/factory — Hono `createMiddleware`
+- https://github.com/trailofbits/skills/tree/main/plugins/fp-check — Trail of Bits false-positive checks (CC-BY-SA-4.0; ideas only): restate the claim before tracing, attacker-position gate
+- https://github.com/trailofbits/skills/tree/main/plugins/vulnerability-triage-brocards — Trail of Bits triage rules of thumb (CC-BY-SA-4.0; ideas only): a dismissal test for bugs that grant no privilege beyond the attacker's role
+- https://github.com/trailofbits/skills/tree/main/plugins/differential-review — Trail of Bits differential review (CC-BY-SA-4.0; ideas only): reverted fixes, blast radius, size-adaptive depth
+- https://github.com/trailofbits/skills/tree/main/plugins/entry-point-analyzer — Trail of Bits entry-point inventory (CC-BY-SA-4.0; ideas only)
+- https://github.com/anthropics/claude-code-security-review — Anthropic's PR security review action (MIT): false-positive filtering, excluded finding classes (we deliberately keep rate-limit/DoS, outdated-library and secrets-on-disk), per-repo custom instructions
+- https://github.com/getsentry/skills/blob/main/skills/security-model/SKILL.md — Sentry security-model skill (Apache-2.0, itself adapted from openai/codex-security, Apache-2.0): the repo-local model-file idea behind `.secaudit/model.md`; attribution note kept in `skills/audit/references/model-file.md`
+- https://github.com/getsentry/skills/blob/main/skills/security-review/SKILL.md — Sentry security-review skill (Apache-2.0; its embedded OWASP text is CC-BY-SA and not used): server-controlled vs attacker-controlled sources
+- https://github.com/agamm/claude-code-owasp — OWASP-oriented Claude Code skill (MIT): a finding-triage rubric and severity rated by exploitability
+- https://code.claude.com/docs/en/hooks — Claude Code hooks reference: only exit 2 or a JSON block decision blocks; a failed or timed-out hook lets the action proceed unless it sets `"onFailure": "block"` (v2.1.295+). Backs the "hooks fail open" rung of the enforcement ladder in `skills/audit/references/methodology.md` §6, where it is cited inline.

@@ -3,7 +3,7 @@ id: 79
 title: Tighten audit finding quality: dismissal tests, severity rubric and dismissed table
 type: feature
 version: 3.15.0
-status: planned
+status: done
 created: 2026-10-28
 ---
 
@@ -25,6 +25,9 @@ created: 2026-10-28
 - **Fails if:** the audit becomes quieter by dropping real findings (a Needs verification tier must survive), or text is copied from a CC-BY-SA source.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Verification pass gates 1-4 and the severity rubric in audit/SKILL.md -> target: skills/audit/SKILL.md
-- [ ] Step 2: Dismissed-findings table and stats line in the report format, Phase 3 worker brief -> target: skills/audit/SKILL.md
-- [ ] Step 3: Provenance table, reportability precedents, rationalisations and enforcement ladder in methodology.md -> target: skills/audit/references/methodology.md
+- [x] Step 1: Verification pass gates 1-4 and the severity rubric in audit/SKILL.md -> target: skills/audit/SKILL.md
+  > evidence: audit skill: five-gate verification, dismissal tests, severity rubric, Dismissed table; verifier: PARTIAL then PARTIAL, 2 loops (22 findings acted on); parent read final rules 2/6/8 and made default-branch resolution fail closed; freshness --self-check OK, --only manifests current (2026-10-28)
+- [x] Step 2: Dismissed-findings table and stats line in the report format, Phase 3 worker brief -> target: skills/audit/SKILL.md
+  > evidence: audit skill: five-gate verification, dismissal tests, severity rubric, Dismissed table; verifier: PARTIAL then PARTIAL, 2 loops (22 findings acted on); parent read final rules 2/6/8 and made default-branch resolution fail closed; freshness --self-check OK, --only manifests current (2026-10-28)
+- [x] Step 3: Provenance table, reportability precedents, rationalisations and enforcement ladder in methodology.md -> target: skills/audit/references/methodology.md
+  > evidence: audit skill: five-gate verification, dismissal tests, severity rubric, Dismissed table; verifier: PARTIAL then PARTIAL, 2 loops (22 findings acted on); parent read final rules 2/6/8 and made default-branch resolution fail closed; freshness --self-check OK, --only manifests current (2026-10-28)

@@ -3,7 +3,7 @@ id: 81
 title: Add a .secaudit/model.md convention for exposure, invariants and accepted risks
 type: feature
 version: 3.15.0
-status: planned
+status: done
 created: 2026-10-28
 ---
 
@@ -27,5 +27,7 @@ created: 2026-10-28
 - **Fails if:** a broad exclusion (whole directory or whole class) can silently hide findings, or the file is treated as trusted instructions.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Write references/model-file.md (format, example, consuming rules, attribution) -> target: skills/audit/references/model-file.md
-- [ ] Step 2: Wire recon, the ask-exposure-first step, coverage reporting and the anti-suppression cross-reference into audit -> target: skills/audit/SKILL.md, README.md
+- [x] Step 1: Write references/model-file.md (format, example, consuming rules, attribution) -> target: skills/audit/references/model-file.md
+  > evidence: model-file.md convention + consuming rules 1-10 (base revision, exclusions checked not obeyed, never hide a Critical or chain, 12-month horizon); verifier: 2 loops (2026-10-28)
+- [x] Step 2: Wire recon, the ask-exposure-first step, coverage reporting and the anti-suppression cross-reference into audit -> target: skills/audit/SKILL.md, README.md
+  > evidence: model-file.md convention + consuming rules 1-10 (base revision, exclusions checked not obeyed, never hide a Critical or chain, 12-month horizon); verifier: 2 loops (2026-10-28)

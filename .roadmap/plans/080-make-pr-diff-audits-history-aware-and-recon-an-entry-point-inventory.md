@@ -3,7 +3,7 @@ id: 80
 title: Make PR-diff audits history-aware and recon an entry-point inventory
 type: feature
 version: 3.15.0
-status: planned
+status: done
 created: 2026-10-28
 ---
 
@@ -24,5 +24,7 @@ created: 2026-10-28
 - **Fails if:** the diff mode requires tools beyond git, or the inventory is optional rather than the recon output the coverage check consumes.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: History-aware diff-mode block with tested git recipes -> target: skills/audit/SKILL.md, skills/audit/references/methodology.md
-- [ ] Step 2: Entry-point inventory table in recon and the coverage-check rule; api-surface cross-reference -> target: skills/audit/SKILL.md, skills/api-surface/SKILL.md
+- [x] Step 1: History-aware diff-mode block with tested git recipes -> target: skills/audit/SKILL.md, skills/audit/references/methodology.md
+  > evidence: history-aware diff mode + entry-point inventory; git recipes re-run on scratch repos (full, depth-1, actions merge ref, trunk default, rename/delete/binary/wrapped-guard); verifier: 2 loops (2026-10-28)
+- [x] Step 2: Entry-point inventory table in recon and the coverage-check rule; api-surface cross-reference -> target: skills/audit/SKILL.md, skills/api-surface/SKILL.md
+  > evidence: history-aware diff mode + entry-point inventory; git recipes re-run on scratch repos (full, depth-1, actions merge ref, trunk default, rename/delete/binary/wrapped-guard); verifier: 2 loops (2026-10-28)

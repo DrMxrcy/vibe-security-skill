@@ -95,6 +95,9 @@ showRoutes(app, { verbose: true, colorize: false })
 ```
 
 A route in this output that is in neither your API docs nor your frontend is a finding to explain.
+On a full audit these lists feed the entry-point inventory table in `secaudit:audit` (*Phase 1 —
+recon*), whose public rows that change state or return private data the coverage check requires
+to be covered or marked checked clean.
 
 ## 2. Internal Services Listening on Every Interface
 

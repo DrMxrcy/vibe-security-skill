@@ -878,7 +878,7 @@
     "3.13.0": "2026-10-20",
     "3.14.0": "2026-10-23"
   },
-  "last_seen_sha": "edbd346f2c60311680b7e81bd0f11bdddcff02ae",
+  "last_seen_sha": "33a651d729774e3865095dbba8c2860fae139c16",
   "releaseNotes": {
     "3.14.0": "New PHP security checks, including the PHP2Shell remote code execution flaw. New checks for the Node2Shell Brotli flaw and for Node versions that no longer get security fixes. Storybook development servers are now checked for the code-injection flaw disclosed this week. The dependency monitor can optionally cross-check live security incidents too, including ones that vulnerability databases haven't picked up yet."
   }
