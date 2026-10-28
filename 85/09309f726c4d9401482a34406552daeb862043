@@ -1,0 +1,33 @@
+.roadmap/config.json
+  s_fbc496dffa0e96::t_23fc3594019040 881
+.roadmap/plans/084-add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns.md
+  s_fbc496dffa0e96::t_e783b114bff63b 6,28-31
+CHANGELOG.internal.md
+  s_fbc496dffa0e96::t_67c5b8a9297501 10
+ROADMAP.md
+  s_fbc496dffa0e96::t_11ab7ac9c8dd9a 66,69
+SOURCES.md
+  s_fbc496dffa0e96::t_f97376e7640671 280-284,306-317,949-951
+skills/ai-integration/SKILL.md
+  s_fbc496dffa0e96::t_12d38657e99d36 16,22-106,464-475
+skills/supply-chain/SKILL.md
+  s_fbc496dffa0e96::t_b69340fcfacdda 49-50,209,211,225-227,236-346,544-548
+skills/web-vulns/SKILL.md
+  s_fbc496dffa0e96::t_26f0d99736c46a 25,29-30,204-229,233-235,265-271,274-284,595-597
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8509309f726c4d9401482a34406552daeb862043",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
