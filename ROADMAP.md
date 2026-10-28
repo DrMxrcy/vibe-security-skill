@@ -12,7 +12,6 @@
 - Findings JSON schema with unaudited_domains and a Confirmed/Needs-verification tag, plus a stdlib SARIF converter for GitHub code scanning
 - deployment: CSP reporting hygiene, Local Network Access and Connection-Allowlist (emerging Chrome)
 - auth: passkey rpId on IP/public suffix, client-generated challenge, AAGUID in authz
-- python-web-security: torch.load without weights_only and trust_remote_code=True
 - Normalized finding JSON with SARIF 2.1.0 export for CI and tracker handoff
 - CI injection scan of our own skill pack (hidden Unicode, exfil hosts, curl|sh) and release checksums (OWASP AST01/AST02)
 - Least-privilege allowed-tools frontmatter on read-only audit skills plus a frontmatter schema check
@@ -64,8 +63,8 @@
 - [x] **#81 Add a .secaudit/model.md convention for exposure, invariants and accepted risks** `feature` — 100% ([plan](.roadmap/plans/081-add-a-secaudit-model-md-convention-for-exposure-invariants-and-accepted-risks.md))
 - [ ] **#77 Add a data-integrity skill for concurrency, retry and idempotency abuse** `feature` — 0% ([plan](.roadmap/plans/077-add-a-data-integrity-skill-for-concurrency-retry-and-idempotency-abuse.md))
 
-### [ ] v3.16.0 — 0%
+### [ ] v3.16.0 — 29%
 - [ ] **#82 Add an iac-security skill for Terraform, CloudFormation and cloud IAM** `feature` — 0% ([plan](.roadmap/plans/082-add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam.md))
 - [ ] **#83 Add a package-health script, rubric and optional pre-install and secret-write hooks** `feature` — 0% ([plan](.roadmap/plans/083-add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks.md))
-- [ ] **#84 Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns** `feature` — 0% ([plan](.roadmap/plans/084-add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns.md))
+- [x] **#84 Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns** `feature` — 100% ([plan](.roadmap/plans/084-add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns.md))
 <!-- roadmap:auto:end -->

@@ -46,7 +46,8 @@ For every dependency in `package.json` or `requirements.txt`:
 - Package was published within the last 30 days
 - Package name looks like two well-known packages smashed together
 - Package has no GitHub repo linked, or the repo has no stars
-- Package has a `preinstall` or `postinstall` script (check the dependency's `package.json`)
+- Package has a `preinstall` or `postinstall` script (check the dependency's `package.json`; the
+  inventory and red-flag greps are in *Lifecycle scripts* below)
 
 The signals above catch a package that was *always* malicious. A package that *became* malicious
 looks different — the name, download count, and repo all stay reputable, so these red flags all
@@ -205,8 +206,9 @@ So do not treat a clean scan as a result. Use the controls that hold when no adv
 
 ```bash
 # Install scripts are the delivery mechanism — turn them off by default.
-npm config set ignore-scripts true
+npm config set ignore-scripts true   # your user config; commit it to the project .npmrc too (below)
 npm ci --ignore-scripts        # re-enable per-package, deliberately, only where needed
+                               # npm 10 still runs a git dependency's `prepare`: see *Lifecycle scripts*
 
 # Install exactly what the lockfile says. `npm ci` fails on drift; `npm install` silently resolves.
 npm ci
@@ -220,8 +222,9 @@ lockfile, not in `package.json`: a transitive dependency you did not touch gains
 `resolved`, and `integrity`, and sometimes a `hasInstallScript: true` where there was none.
 
 ```bash
-# Scan the tree for packages that execute code at install time
-npm query ":attr(hasInstallScript)" 2>/dev/null || grep -n "hasInstallScript" package-lock.json
+# Packages that execute code at install time (the lockfile flags each one), with name and source
+node -e 'for (const [k, v] of Object.entries(require("./package-lock.json").packages || {})) if (v.hasInstallScript) console.log(JSON.stringify([k, v.version, v.resolved]))'
+# or: jq -r '.packages | to_entries[] | select(.value.hasInstallScript) | .key' package-lock.json
 
 # Review dependency churn in a PR
 git diff package-lock.json | grep -E '^\+.*(version|resolved|integrity|hasInstallScript)'
@@ -229,6 +232,117 @@ git diff package-lock.json | grep -E '^\+.*(version|resolved|integrity|hasInstal
 
 For behavioral analysis of what a package actually does at install time — as opposed to whether
 it has a CVE — [Socket](https://socket.dev) is the right class of tool.
+
+### Lifecycle scripts: inventory them, then read them
+
+`npm install` and `npm ci` run `preinstall`, `install` and `postinstall` from every package in the
+tree, and `prepare` (with `preprepare`/`postprepare`) for the root project, git dependencies and
+`npm install <folder>` links. npm's own docs say the only valid use of `install` or `preinstall` is
+compiling on the target architecture, and a package with a `binding.gyp` and no install script still
+gets an implicit `node-gyp rebuild`. A hook that does anything else needs a reason.
+
+Install with scripts off before you look. A tree inspected after a scripted install has already run
+its payload.
+
+**`--ignore-scripts` does not cover git dependencies on npm 10.** To build a git dependency, npm
+clones it and runs its `prepare`, and on npm 10.9.9 that ran under `npm install --ignore-scripts`,
+under `npm ci --ignore-scripts` with an empty cache, with `ignore-scripts=true` in the project
+`.npmrc`, and under `npm pack <git-url> --ignore-scripts` (verified 2026-10-28 with a local git
+repo whose `prepare` wrote a marker file; plain `npm pack` inside that repo also ran it). npm
+11.21.1 honoured the flag in all of those tests, as did npm 11.6.2 for `npm ci` and `npm pack`. So
+before the inspection install, list every dependency that does not come from a registry tarball:
+
+```bash
+grep -nE '"?resolved"?:? "(git[+:]|github:|gitlab:|bitbucket:|file:|https?://)|"link": true' package-lock.json yarn.lock 2>/dev/null | grep -v '/-/'
+```
+
+This prints `git+ssh://`, `git+https://`, `git+file://`, codeload and other tarball URLs, `file:`
+tarballs, and local-directory and workspace dependencies, which npm writes as `"resolved": "../d",
+"link": true` (a `file:../d` dependency's `prepare` also ran under `--ignore-scripts` on npm 10.9.9;
+npm 11.21.1 did not run it). It drops registry tarballs (npmjs, yarnpkg and private registries all serve them
+under `/-/`), so a URL that happens to contain `/-/` slips through. Tested with BSD grep and ugrep
+on an npm v3 lockfile and a yarn v1 lockfile. It reads only `package-lock.json` and yarn v1
+`yarn.lock`: it prints nothing for `npm-shrinkwrap.json`, `pnpm-lock.yaml`, yarn berry's `yarn.lock`
+(`resolution:`) or `bun.lock`, so read git, tarball and link dependencies in those by hand. If anything prints, read that repository's
+`package.json` on the web first, then run the inspection install on npm 11+ or inside a throwaway
+container with no credentials mounted, never on a developer machine.
+
+```bash
+npm ci --ignore-scripts
+
+# 1. Inventory: every manifest (root, node_modules, nested and .pnpm copies) and every hook in it.
+#    Parse the JSON rather than grep it: a key written with JSON unicode escapes, or a key and value
+#    on separate lines, is still a hook to npm, and a grep for "postinstall" misses both.
+find . -name package.json -type f -print0 | xargs -0 node -e '
+for (const f of process.argv.slice(1)) {
+  let s; try { s = JSON.parse(require("fs").readFileSync(f, "utf8")).scripts } catch { console.log(JSON.stringify(f) + ": UNPARSEABLE"); continue }
+  for (const h of ["preinstall", "install", "postinstall", "preprepare", "prepare", "postprepare"])
+    if (s && typeof s[h] === "string") console.log(JSON.stringify(f) + ": " + h + ": " + JSON.stringify(s[h]))
+}' > "${TMPDIR:-/tmp}/hooks.txt"      # outside the repo being audited; paths print JSON-quoted
+cat "${TMPDIR:-/tmp}/hooks.txt"
+
+# 2. Red flags in those hooks: any curl/wget/PowerShell/netcat, pipe into a shell or interpreter,
+#    eval / child_process / inline node, python, perl or ruby, raw IPv4 addresses, base64, and reads
+#    of credential files or of the whole environment or a token-like variable
+RED='\b(curl|wget|invoke-webrequest|iwr|invoke-expression|iex|powershell|pwsh|nc|ncat|netcat|socat)\b|/dev/(tcp|udp)/|(^|[^|])\|[[:space:]]*(sudo[[:space:]]+)?((ba|z|da|k)?sh|node|python[0-9.]*|perl|ruby)([[:space:]]|"|$)|\beval\b|child_process|\b(exec|execSync|spawn|spawnSync|execFile)\(|(^|[[:space:]/@])([0-9]{1,3}\.){3}[0-9]{1,3}\b|base64|atob\(|\.npmrc|\.ssh/|\.aws/|\.kube/|\.docker/|id_rsa|process\.env([^.a-z_]|$|\.[a-z_]*(token|secret|key|pass|auth|aws|github|gh_))|\bnode[[:space:]]+(-e|--eval|-p|--print)[[:space:]].*(require|import|eval|function|buffer|fetch)|\b(python[0-9.]*|perl|ruby)[[:space:]]+-[ce]\b'
+grep -iE "$RED" "${TMPDIR:-/tmp}/hooks.txt"
+
+# A cross-check through npm's selector engine. It reads the installed tree, so it prints [] before
+# npm ci; each :attr() matches one script name, so list every hook you want in a union.
+npm query ':attr(scripts, [preinstall]), :attr(scripts, [install]), :attr(scripts, [postinstall]), :attr(scripts, [prepare])' | grep -E '"(name|version|location)"'
+```
+
+Any `curl` or `wget` in an install hook is flagged on its own, because fetch-then-run has too many
+spellings to match one by one: `| sh`, `| tee x | sh`, `| node`, `| python3`, `sh -c "$(curl …)"`,
+`bash <(curl …)`, `-o /tmp/x && chmod +x /tmp/x && /tmp/x`. Tested 2026-10-28 with BSD grep and
+ugrep on 45 manifests. The inventory listed all 44 that declare a hook, including two escaped keys
+and a split key that a `grep "postinstall"` approach missed (npm 10.9.9 ran the escaped-key
+`postinstall` and set `hasInstallScript`). RED flagged 28 of the 29 malicious hooks: pipe-to-shell
+from `curl`/`wget`, the forms above, `powershell -enc` and `pwsh -EncodedCommand`, `nc -e` and
+`ncat -e`, `cat ~/.npmrc ~/.ssh/id_rsa | wget --post-data`, `base64 -d | bash` in `prepare`, `nc`
+to a raw IP in `postprepare`, `node -e` running `child_process` or `eval(Buffer.from(…))` or
+sending `process.env` out, and `python3 -c`. It did not flag `node scripts/steal.js`, by design:
+the payload lives in the file. It also stayed quiet on `node-gyp rebuild`, `node-gyp-build`,
+`prebuild-install || node-gyp rebuild --target=20.11.1`,
+`node-pre-gyp … --target_arch=1.2.3.4`, `husky`, `patch-package`, `opencollective-postinstall`,
+`node -e "if(process.env.CI)process.exit(0)"` and `node -e "console.log(1)"`. Real trees will
+still produce false positives, and `\bnc\b` or a four-part version after a space will flag
+harmless text. A `curl | sh` in a non-install script (`build`) is ignored, since nothing runs it at
+install time. The `npm query` union matched `preinstall`, `install`, `postinstall` and `prepare`
+packages on npm 10.9.9 and 11.21.1. `:attr` matches only string values, so
+`npm query ':attr(hasInstallScript)'` fails with `EQUERYATTR`; use the lockfile one-liner above for
+that flag.
+
+**An empty RED result does not mean clean. Read every line of the inventory.** The red flags are
+leads; the inventory is the deliverable. A hook that only runs a shipped file
+(`node setup.js`) passes every string match, so open every file a hook executes. Rate it
+High when a hook fetches and runs remote code, decodes and runs a blob, or reads `~/.npmrc`,
+`~/.ssh`, cloud credentials or `process.env` and sends them anywhere. The project's own root
+`postinstall` is in scope too: it runs on every developer machine and CI runner.
+
+**Turning them off for everyone.** `npm config set` writes your user config only. A committed
+project `.npmrc` with `ignore-scripts=true` covers every clone and CI job (apart from the git
+dependency `prepare` gap on npm 10 described above). Per npm's docs it also
+stops the pre- and post- scripts of `npm run`, `npm test` and `npm start` (the named script still
+runs), so a project that relies on `prebuild` or `pretest` must call those explicitly. Re-enable one
+reviewed package at a time. Verified with `ignore-scripts=true` in `.npmrc`: `npm rebuild <pkg>` ran
+nothing, and `npm rebuild <pkg> --ignore-scripts=false` ran only that package's `postinstall`.
+
+pnpm already works this way. Since pnpm 10, dependency lifecycle scripts do not run unless allowed;
+pnpm 10 read the allowlist from `pnpm.onlyBuiltDependencies` in `package.json`. pnpm 11 removed
+`onlyBuiltDependencies`, `neverBuiltDependencies`, `ignoredBuiltDependencies` and `ignoreDepScripts`
+in favour of an `allowBuilds` map in `pnpm-workspace.yaml`, and `strictDepBuilds` (default `true`)
+fails the install on any unreviewed build script. Verified on pnpm 11.5.2: the install exited 1 with
+`ERR_PNPM_IGNORED_BUILDS` and the hook did not run. A package name alone never approves a git or
+tarball dependency's build. The findings are the opt-outs:
+
+```bash
+grep -nE "ignore-scripts|allowBuilds|dangerouslyAllowAllBuilds|strictDepBuilds|onlyBuiltDependencies|neverBuiltDependencies" .npmrc pnpm-workspace.yaml package.json 2>/dev/null
+```
+
+Flag `dangerouslyAllowAllBuilds: true` (the docs: it lets every dependency, transitive ones
+included, run install scripts "both now and in the future"), `strictDepBuilds: false`, and any
+`allowBuilds` entry set to `true` that nobody on the team can explain.
 
 ### Look up live advisories, not a frozen list
 
@@ -427,3 +541,8 @@ grep -rn "secret\|changeme\|keyboard.cat\|supersecret" --include="*.ts" --includ
 - https://pnpm.io/settings/dependency-resolution -- pnpm `overrides` in pnpm-workspace.yaml, `parent>child` selector
 - https://pnpm.io/package_json -- since v11 pnpm no longer reads settings from the `pnpm` field of package.json
 - https://intel.aikido.dev/cve/AIKIDO-2026-54683 -- undici Medium advisory: affected through 8.10.1, fixed in 8.10.2
+- https://docs.npmjs.com/cli/v11/using-npm/scripts/ -- which lifecycle scripts `npm install` runs, when `prepare` runs, implicit `node-gyp rebuild`, "the only valid use of install or preinstall"
+- https://docs.npmjs.com/cli/v11/using-npm/config/#ignore-scripts -- `ignore-scripts` also skips pre/post scripts of `npm run`/`test`/`start`
+- https://docs.npmjs.com/cli/v11/using-npm/dependency-selectors/ -- `npm query` `:attr()` selector; attribute selectors match string values
+- https://github.com/pnpm/pnpm/releases/tag/v10.0.0 -- pnpm 10: dependency lifecycle scripts not run by default; `pnpm.onlyBuiltDependencies`
+- https://pnpm.io/settings/build -- pnpm 11+: `allowBuilds`, `strictDepBuilds` default true, `dangerouslyAllowAllBuilds`; onlyBuiltDependencies and related settings removed in v11

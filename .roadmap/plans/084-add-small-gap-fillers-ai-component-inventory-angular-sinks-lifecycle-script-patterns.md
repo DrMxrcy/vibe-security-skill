@@ -3,7 +3,7 @@ id: 84
 title: Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns
 type: feature
 version: 3.16.0
-status: planned
+status: done
 created: 2026-10-28
 ---
 
@@ -25,5 +25,7 @@ created: 2026-10-28
 - **Fails if:** any listed pattern was not verified against its documentation or a sample file.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: AI component inventory and lifecycle-script patterns with tested greps -> target: skills/ai-integration/SKILL.md, skills/supply-chain/SKILL.md
-- [ ] Step 2: Angular sinks and the untrusted-repo-content line; SOURCES -> target: skills/web-vulns/SKILL.md, skills/audit/references/methodology.md, SOURCES.md
+- [x] Step 1: AI component inventory and lifecycle-script patterns with tested greps -> target: skills/ai-integration/SKILL.md, skills/supply-chain/SKILL.md
+  > evidence: ai-integration inventory + supply-chain lifecycle-script red flags; greps tested on fixtures with BSD grep and ugrep; npm prepare under --ignore-scripts verified on npm 10.9.9, 11.3.0, 11.6.2, 11.21.1; hook set 38/43 malicious flagged, 1/38 benign; verifier: PARTIAL then PARTIAL (all prior findings closed; link-dependency gap and terminal-safety patched by parent) (2026-10-28)
+- [x] Step 2: Angular sinks and the untrusted-repo-content line; SOURCES -> target: skills/web-vulns/SKILL.md, skills/audit/references/methodology.md, SOURCES.md
+  > evidence: web-vulns Angular/AngularJS sinks (greps tested on vulnerable and clean fixtures), methodology untrusted-repo-content line (landed in 3bf8062); freshness --self-check OK, --only fixclaims current, --only manifests current (2026-10-28)

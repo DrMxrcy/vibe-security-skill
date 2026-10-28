@@ -277,6 +277,11 @@ Last verified: 2026-10-17.
 - https://yarnpkg.com/configuration/manifest — yarn `resolutions`, one level of `parent/child`
 - https://pnpm.io/settings/dependency-resolution — pnpm `overrides` in pnpm-workspace.yaml, `parent>child` selector
 - https://pnpm.io/package_json — since v11 pnpm no longer reads settings from the `pnpm` field of package.json
+- https://docs.npmjs.com/cli/v11/using-npm/scripts/ — lifecycle scripts run by `npm install`, when `prepare` runs, implicit `node-gyp rebuild`
+- https://docs.npmjs.com/cli/v11/using-npm/config/#ignore-scripts — `ignore-scripts` also skips pre/post scripts of `npm run`/`test`/`start`
+- https://docs.npmjs.com/cli/v11/using-npm/dependency-selectors/ — `npm query` `:attr()` selector; attribute selectors match string values
+- https://github.com/pnpm/pnpm/releases/tag/v10.0.0 — pnpm 10: dependency lifecycle scripts not run by default; `pnpm.onlyBuiltDependencies`
+- https://pnpm.io/settings/build — pnpm 11+: `allowBuilds`, `strictDepBuilds` default true, `dangerouslyAllowAllBuilds`; onlyBuiltDependencies removed in v11
 
 ## React Native (`react-native-security`)
 - https://reactnative.dev/docs/security — official RN security guide
@@ -298,6 +303,18 @@ Last verified: 2026-10-17.
 - https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ — current edition (2026, published 2026-08-03)
 - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices — MCP security (2026-07-28)
 - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization — MCP token-audience binding (2026-07-28)
+- https://huggingface.co/docs/transformers/models — custom models: trust_remote_code, pin `revision` to a commit hash, safetensors loaded when available
+- https://huggingface.co/docs/transformers/model_doc/auto — `from_pretrained` `code_revision`: revision for code in a different repo, defaults to `main`
+- https://github.com/huggingface/transformers/blob/main/src/transformers/dynamic_module_utils.py — `get_class_from_dynamic_module`: `auto_map` value `repo--module.Class` loads code from that repo; `revision` reused only for the same repo
+- https://docs.vllm.ai/en/latest/configuration/engine_args/ — vLLM `--trust-remote-code` / `--no-trust-remote-code`
+- https://huggingface.co/docs/text-generation-inference/reference/launcher — TGI `--trust-remote-code` (env `TRUST_REMOTE_CODE`)
+- https://huggingface.co/docs/huggingface_hub/guides/download — `revision` defaults to `main`; branch, tag, PR or full-length commit hash
+- https://huggingface.co/docs/hub/security-pickle — pickle loads run code; the Hub's import scan is not foolproof
+- https://docs.pytorch.org/docs/stable/notes/serialization.html — `torch.load` defaults to `weights_only=True` since 2.6 (no `pickle_module`); TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD
+- https://docs.pytorch.org/docs/stable/generated/torch.load.html — `torch.load` signature; never load data from an untrusted source
+- https://joblib.readthedocs.io/en/stable/generated/joblib.load.html — joblib.load uses pickle; never load untrusted files
+- https://numpy.org/doc/stable/reference/generated/numpy.load.html — `allow_pickle` is not secure against malicious data
+- https://github.com/ollama/ollama/blob/main/docs/api.md — model names are `model:tag`; an omitted tag means `latest`
 
 ## Prisma & Postgres (`prisma-security`)
 - https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/raw-queries — $queryRaw vs Prisma.raw / Prisma.join
@@ -929,6 +946,9 @@ Section added and sourced 2026-10-23; the file-wide "Last verified" date above p
 - https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe — setHTMLUnsafe is an injection sink
 - https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML — setHTML removes XSS-unsafe content
 - https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API — Sanitizer API
+- https://angular.dev/best-practices/security — Angular: `[innerHTML]` auto-sanitized; bypassSecurityTrust* warning; ElementRef; DomSanitizer.sanitize
+- https://github.com/angular/angular/blob/main/packages/platform-browser/src/dom/dom_renderer.ts — Renderer2 `setProperty` assigns `el[name] = value` with no sanitization
+- https://docs.angularjs.org/guide/security — AngularJS: end of support; expression/template injection ($eval, $evalAsync, $compile, $parse, $interpolate and others); sandbox removed in 1.6; ngNonBindable "the safest option"; $sce.trustAsHtml warning
 
 ## Rich text, document import & sanitizers (`rich-text-security`)
 - https://tiptap.dev/docs/editor/extensions/marks/link — `isAllowedUri`, `protocols`, `shouldAutoLink`, `validate` deprecated

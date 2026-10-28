@@ -7,7 +7,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) New checks for infrastructure-as-code: public storage buckets, open firewall rules, wildcard cloud permissions and secrets in Terraform files.
 - (pending) Add a package-health script, rubric and optional pre-install and secret-write hooks
-- (pending) Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns
+- Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns
 
 ## v3.15.0 — (in progress)
 

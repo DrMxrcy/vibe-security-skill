@@ -13,10 +13,96 @@ license: MIT
 - Connecting or configuring MCP servers/connectors.
 - Auditing for leaked AI keys, runaway spend, prompt injection, or unsafe output.
 - Reviewing a chat route, conversation persistence, or a RAG retrieval function.
+- The app loads models or weights itself (Hugging Face, PyTorch, joblib, Ollama).
 
 Maps to the OWASP Top 10 for LLM Applications. Categories are referenced by name rather than
 number — the 2026 edition (published 2026-08-03) changed the rankings, so numbers drift between
 editions while names stay stable.
+
+## AI Component Inventory
+
+Start by listing what the app runs: which models, fetched from where, at which version, and which
+hosted APIs receive its data. Models and model repos are dependencies, with the risks
+`secaudit:supply-chain` covers for packages plus two of their own: a model repo can ship Python, and
+a classic PyTorch checkpoint is a pickle.
+
+```bash
+M() { grep -rnE --exclude-dir=node_modules --exclude-dir=.venv --exclude-dir=venv --exclude-dir=.git \
+  --include='*.py' --include='*.ipynb' --include='*.ts' --include='*.tsx' --include='*.js' --include='*.mjs' \
+  --include='*.json' --include='*.yml' --include='*.yaml' --include='*.toml' --include='*.md' --include='*.sh' \
+  --include='Dockerfile*' --include='Makefile' --include='Modelfile*' --include='.env*' --include='*.env' "$@" .; }
+
+# 1 model code allowed to run: trust_remote_code / --trust-remote-code (vLLM, TGI) / TRUST_REMOTE_CODE
+#   set to anything but false (True, true, 1, a variable, a bare CLI flag)
+M -i 'trust[_-]remote[_-]code' | grep -viE "trust[_-]remote[_-]code['\"]?\s*[:=]\s*['\"]?(false|0|no)\b|--no-trust-remote-code"
+# 2 Hub loads not pinned to a full commit hash (a multi-line call or a variable revision needs a read)
+M '\b(from_pretrained|hf_hub_download|snapshot_download|pipeline|SentenceTransformer|CrossEncoder)\(|\b(hf|huggingface-cli)\s+download\b' | grep -vE "revision(\s*=\s*|\s+)['\"]?[0-9a-f]{40}\b"
+# 3 pickle-backed model loads. An alias import prints so you can grep for the alias
+#   (`import torch as t` → `t.load(`); checkpoint file names print even when the load is safe.
+M '\btorch\.load\(|^\s*import\s+torch\s+as\s|^\s*from\s+torch(\.serialization)?\s+import\s.*\bload\b' | grep -v 'weights_only\s*=\s*True'
+M '\bjoblib\.load\(|^\s*from\s+joblib\s+import\s.*\bload\b|allow_pickle\s*=\s*True|TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD|\.(pkl|pickle|joblib|bin|pt|pth|ckpt)['\''"]'
+# 4 hosted model APIs: each is a key to protect and a place user data goes
+M "^\s*(from|import)\s+(openai|anthropic|google\.genai|google\.generativeai|mistralai|cohere|groq|replicate|litellm|ollama|langchain_[a-z]+)\b|^\s*from\s+google\s+import\s+(genai|generativeai)\b|from ['\"](openai|@anthropic-ai/sdk|@google/genai|@google/generative-ai|@mistralai/mistralai|cohere-ai|groq-sdk|replicate|ollama|@ai-sdk/[a-z-]+|@huggingface/[a-z-]+)['\"]"
+# 5 floating model tags: an explicit :latest, or an untagged model name in code, YAML, .env or a Modelfile
+M ":latest\b|\bollama\s+(pull|run)\s+[A-Za-z0-9._/-]+(\s|['\"]|$)|[A-Za-z_]*(model|Model|MODEL)[A-Za-z_]*['\"]?\s*[:=]\s*(['\"][a-z0-9._-]+['\"]|[a-z0-9._-]+\s*$)|^\s*FROM\s+[a-z0-9][a-z0-9._-]*(/[a-z0-9._-]+)?\s*$"
+```
+
+These greps are leads, not a complete inventory. They miss a model name built at runtime, a
+`revision` read from config, a loader called through a wrapper, an alias they cannot see, and any
+file type outside the `--include` list; read the model-loading code itself. Tested 2026-10-28 on a
+scratch fixture (Python, a notebook, TS, compose, YAML, JSON, `.env`, a shell script, a Makefile, a
+README, a Dockerfile and Modelfiles) with BSD grep and ugrep, which printed identical lines.
+Printed: `trust_remote_code=True` (also split across lines and set from a variable), YAML and JSON
+`trust_remote_code: true`, `--trust-remote-code` on `vllm serve` and in compose `command:`,
+`TRUST_REMOTE_CODE=true` and `=1`; unpinned `from_pretrained`, `pipeline`, `SentenceTransformer`,
+`CrossEncoder`, `hf_hub_download`, `snapshot_download`, `hf download` and `huggingface-cli download`;
+bare and `weights_only=False` `torch.load`, `import torch as t`, `from torch import load`; `.bin`,
+`.pt`, `.pth`, `.ckpt`, `.pkl` and `.joblib` names; `from google import genai`; `model: llama3`,
+`model = "llama3"`, `OLLAMA_MODEL=llama3`, Modelfile `FROM llama3`, and `ollama pull llama3` in a
+Dockerfile, a script, a Makefile and a README. Not printed: `trust_remote_code=False`, YAML
+`trust_remote_code: false`, `TRUST_REMOTE_CODE: "false"`, vLLM `--no-trust-remote-code`, a
+single-line 40-character `revision=`
+or `--revision`, `torch.load(..., weights_only=True)`, explicit tags (`qwen2.5:7b-instruct-q4_K_M`,
+`OLLAMA_MODEL=llama3:8b-instruct-q4_0`, Modelfile `FROM llama3:8b-instruct-q4_0`) and Modelfile
+`FROM ./model.gguf`. A pinned call split across lines still prints under check 2, so read it.
+Check 5 also matches hosted model names (`model: "gpt-4o"`), a variable assigned from another
+variable, and an untagged Dockerfile `FROM node` (that one is `secaudit:docker-security`); drop
+hits that are not a local model. The `*.md` hits are setup instructions people copy, so they count.
+A Python web app that loads models is also in `secaudit:python-web-security` scope: that skill
+covers the framework, and model loading (`torch.load`, `trust_remote_code`) is covered here.
+
+- **`trust_remote_code=True`** runs the repo's own modeling and configuration Python in your
+  process at load time. The Transformers docs say to take extra precaution even though the Hub
+  scans for malware, and to load a specific `revision` "to avoid loading model code that may have
+  changed". Unpinned, anyone who can push to that repo (its owner, or whoever takes over the
+  account) changes code your server runs on its next load. Rate it High when the repo is outside
+  your organisation and not pinned to a commit; pinned, it is still third-party code, so read the
+  pinned files. Pinning `revision` pins only that repo. A config's `auto_map` can point at code in
+  another repo (`other/repo--modeling.MyModel`), and Transformers then fetches that code at
+  `code_revision`, which defaults to `main`; `revision` is reused only when the code lives in the
+  same repo. So open `config.json`, and if any `auto_map` value contains `--`, pass
+  `code_revision=` with a full commit hash of that other repo as well.
+- **No pinned revision.** Downloads default to the `main` branch. `revision` also accepts a branch,
+  tag or PR ref, and all of those move. Only a commit hash is fixed, and `huggingface_hub` requires
+  the full-length hash, not a 7-character one. Pin weights as well as code, so a swapped checkpoint
+  cannot arrive silently on the next cold start.
+- **Pickle checkpoints.** PyTorch `.bin`/`.pt` checkpoints and `.pkl`/`.joblib` files are
+  pickle-based, and loading one can run code. Hugging Face's pickle scanning page says its import scan "is not 100% foolproof".
+  `torch.load` has defaulted to `weights_only=True` only since PyTorch 2.6, and only when no
+  `pickle_module` is passed; `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` turns it off again for calls that
+  do not pass `weights_only`. So an explicit `weights_only=False` on a file you did not produce is a
+  finding, and a bare `torch.load` is one when the project pins torch below 2.6 or sets that
+  variable. `joblib.load` has no safe mode (its docs: never load files from untrusted sources), and
+  `np.load(..., allow_pickle=True)` re-enables pickle. Prefer `.safetensors` weights, which
+  `from_pretrained` loads when the repo has them. `pickle.loads` on request data is
+  `secaudit:logging-monitoring` (Python deserialization).
+- **Hosted APIs** load no model artifact into your process, but each SDK means a key (next
+  section), a spending cap, and a third party that receives user content. The list feeds the key,
+  cap and telemetry checks below and the report.
+- **Floating tags.** Ollama treats a model name with no tag as `latest`, so a rebuild or a new
+  machine pulls whatever `latest` names that day, which need not be the model you tested. Name an
+  explicit tag (size and quantization) in production config. `ollama/ollama:latest` as a container
+  image is `secaudit:docker-security`.
 
 ## API Keys Are Server-Side Only
 
@@ -375,3 +461,15 @@ Beyond per-provider spending caps, implement application-level controls:
 - https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ -- current edition (2026, published 2026-08-03; numbering changed from 2025)
 - https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices -- MCP security best practices (2026-07-28 revision)
 - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization -- MCP token-audience binding (no passthrough), 2026-07-28 revision
+- https://huggingface.co/docs/transformers/models -- custom models: trust_remote_code, pin `revision` to a commit hash, safetensors loaded when available
+- https://huggingface.co/docs/transformers/model_doc/auto -- `from_pretrained` `code_revision`: revision for code in a different repo, defaults to `main`
+- https://github.com/huggingface/transformers/blob/main/src/transformers/dynamic_module_utils.py -- `get_class_from_dynamic_module`: an `auto_map` value `repo--module.Class` loads code from that repo; `revision` is reused only when it is the same repo
+- https://docs.vllm.ai/en/latest/configuration/engine_args/ -- vLLM `--trust-remote-code` / `--no-trust-remote-code`
+- https://huggingface.co/docs/text-generation-inference/reference/launcher -- TGI `--trust-remote-code` (env `TRUST_REMOTE_CODE`)
+- https://huggingface.co/docs/huggingface_hub/guides/download -- `revision` defaults to `main`; branch, tag, PR or full-length commit hash
+- https://huggingface.co/docs/hub/security-pickle -- pickle loads run code; the Hub's import scan is not foolproof
+- https://docs.pytorch.org/docs/stable/notes/serialization.html -- `torch.load` defaults to `weights_only=True` since 2.6 (no `pickle_module`); TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD
+- https://docs.pytorch.org/docs/stable/generated/torch.load.html -- `torch.load` signature and "never load data from an untrusted source"
+- https://joblib.readthedocs.io/en/stable/generated/joblib.load.html -- joblib.load uses pickle; never load untrusted files
+- https://numpy.org/doc/stable/reference/generated/numpy.load.html -- `allow_pickle` is not secure against malicious data
+- https://github.com/ollama/ollama/blob/main/docs/api.md -- model names are `model:tag`; an omitted tag means `latest`

@@ -22,11 +22,12 @@ and omitting the guard.
 Review grep heuristics: raw-HTML render sinks, `innerHTML`, `location.href =` / `router.push(` /
 `window.open(` with a non-literal argument, `addEventListener("message"` without an `event.origin`
 check, server-side `fetch(`/`axios(` on user input, `path.join(` with request data, and object
-lookups `where: { id }` with no user/tenant scope. The DOM-sink greps are in §1.1-§1.3.
+lookups `where: { id }` with no user/tenant scope. The DOM-sink greps are in §1.1-§1.4.
 
 ## 1. XSS (Cross-Site Scripting)
 
-**What to look for:** React raw-HTML render props, Vue `v-html`, DOM sinks (`innerHTML`,
+**What to look for:** React raw-HTML render props, Vue `v-html`, Angular `bypassSecurityTrust*` and
+AngularJS `$sce.trustAsHtml` (§1.4), DOM sinks (`innerHTML`,
 `document.write`, `insertAdjacentHTML`), `href`/`src` taking a value that can start with
 `javascript:`/`data:`, server templates interpolating raw request data, markdown renderers with raw
 HTML enabled, and regex/blacklist "sanitization."
@@ -200,11 +201,38 @@ el.setHTML(userHtml);
 target.replaceChildren(...Document.parseHTML(userHtml).body.childNodes);
 ```
 
+### 1.4 Angular and AngularJS: trust bypasses
+
+**What to look for:** `DomSanitizer.bypassSecurityTrustHtml` / `Script` / `Style` / `Url` /
+`ResourceUrl` on anything but a constant, bound via `[innerHTML]`, `[src]`, `[href]` or `[style]`;
+`ElementRef.nativeElement.innerHTML =` and `Renderer2.setProperty(el, 'innerHTML', value)`. In
+AngularJS (1.x, support ended January 2022): `$sce.trustAsHtml` and the other `trustAs*` calls
+feeding `ng-bind-html`, and user content passed to `$scope.$eval` / `$evalAsync`, `$compile`,
+`$parse` or `$interpolate` (the guide also lists `$watch`, `$watchGroup`, `$watchCollection`,
+`$apply`, `$applyAsync` and an `orderBy` predicate; those take literals and functions too often to
+grep, so read them by hand).
+
+**Why it's exploitable:** Angular sanitizes a plain value bound to `[innerHTML]`, but a value marked
+trusted is let through unsanitized, so the bypass call is the sink. The Angular guide: "If you trust
+a value that might be malicious, you are introducing a security vulnerability into your
+application." `ElementRef` is raw DOM access with no Angular protection, and `Renderer2.setProperty`
+is no safer: Angular's DOM renderer assigns `el[name] = value` without sanitizing. In AngularJS,
+whoever controls a template or expression runs script "regardless of the version" (1.6 removed the
+expression sandbox), and that includes a server template that writes user content into the page.
+
+**Fix:** bind the plain string to `[innerHTML]` and let Angular sanitize it. Never pass user data to
+a `bypassSecurityTrust*` call; where direct DOM access is unavoidable, use
+`sanitizer.sanitize(SecurityContext.HTML, value)`. In AngularJS, use `ngSanitize` instead of
+`trustAsHtml`, keep user input out of expressions, and plan the move off 1.x. If user content must
+stay in a server-rendered template, the AngularJS guide calls putting it inside an `ngNonBindable`
+(`ng-non-bindable`) element "the safest option".
+
 ### Heuristics (grep)
 
 First-pass leads, not verdicts: apply the §1.1 triage rule to each navigation hit. Tested on a
-scratch fixture with vulnerable and clean files: the vulnerable set prints every check, the clean
-set prints nothing. Lines containing `safe…(`, `allowlist`, `validate`, `sanitize` or
+scratch fixture with vulnerable and clean files: the vulnerable set prints every check, and the clean
+set prints nothing except check 9's binding inventory, which lists clean `[innerHTML]` bindings by
+design. Lines containing `safe…(`, `allowlist`, `validate`, `sanitize` or
 `isSameOrigin` are filtered from the navigation hits, so name your own guard helpers that way.
 
 ```bash
@@ -234,7 +262,25 @@ G "postMessage\([^;]*,\s*['\"]\*['\"]" .
 G "setHTMLUnsafe|parseHTMLUnsafe" .
 G "(innerHTML|outerHTML|setHTMLUnsafe)(\s*=|\()\s*[^=;]*\.(innerHTML|outerHTML)\b|serializeToString" .
 G "(sanitize|purify|clean)[A-Za-z]*\([^)]*\)\)?\s*(\.(replace|concat|slice|trim|split)\(|\+)" .
+
+# 9 Angular trust bypasses (also bracket access and a call split before its "("), ElementRef and
+#   Renderer2 innerHTML writes; AngularJS trustAs* and the expression parsers (§1.4)
+G 'bypassSecurityTrust(Html|Script|Style|Url|ResourceUrl)\b|nativeElement\b.*\.(innerHTML|outerHTML|insertAdjacentHTML)\b|setProperty\(.*['\''"](innerHTML|outerHTML)['\''"]|\$sce\.trustAs[A-Za-z]*\(|\$(eval|evalAsync|compile|parse|interpolate)\(' .
+# inventory, not a check (clean bindings print too): [innerHTML] / bind-innerHTML / ng-bind-html
+# is a finding only when the bound value came from a call above
+G '\[inner[Hh][Tt][Mm][Ll]\]=|bind-inner[Hh][Tt][Mm][Ll]=|ng-bind-html=' .
 ```
+
+Check 9 was tested with BSD grep and ugrep on an Angular and AngularJS fixture. It printed
+`bypassSecurityTrust*` called directly, through `s['bypassSecurityTrustHtml']` and with the `(` on
+the next line; `nativeElement.innerHTML =`, `nativeElement.querySelector(…).innerHTML =`,
+`setProperty(el, 'innerHTML', …)`, `trustAsHtml`, `trustAsResourceUrl`, and `$eval`, `$evalAsync`,
+`$compile`, `$parse` and `$interpolate` on a variable. On the clean files (a plain `[innerHTML]`
+binding, `textContent`, `sanitizer.sanitize(SecurityContext.HTML, …)`, `$apply(function…)`) it
+printed nothing. Two gaps to cover by reading: a `bypassSecurityTrust*` wrapped in a helper service
+prints only inside the helper, so find the helper's callers; and a `setProperty(` call whose
+`'innerHTML'` argument sits on a later line is missed. The parser alternatives also print harmless
+literal calls such as `$scope.$eval('literal')` or `$compile('<div>…</div>')`; skip those.
 
 ## 2. SSRF (Server-Side Request Forgery)
 
@@ -546,3 +592,6 @@ grep -rnE "taint: *true|experimental_taint" --exclude-dir=node_modules --exclude
 - https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe -- setHTMLUnsafe is an injection sink; no sanitizer unless passed
 - https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML -- setHTML always removes XSS-unsafe content
 - https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API -- Sanitizer API overview
+- https://angular.dev/best-practices/security -- automatic sanitization of `[innerHTML]`; bypassSecurityTrust* methods and their warning; ElementRef; DomSanitizer.sanitize
+- https://github.com/angular/angular/blob/main/packages/platform-browser/src/dom/dom_renderer.ts -- `setProperty` assigns `el[name] = value` with no sanitization
+- https://docs.angularjs.org/guide/security -- AngularJS end of support; expression/template injection ($eval, $evalAsync, $compile, $parse, $interpolate and others); sandbox removed in 1.6; ngNonBindable "the safest option" for user content in a template; $sce.trustAsHtml warning
