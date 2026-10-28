@@ -1,6 +1,15 @@
 # 🗺️ Roadmap: Secaudit
 
 ## 💡 Idea Incubator
+- monitor-deps.py --sbom mode: feed a CycloneDX or SPDX SBOM into the OSV query
+- Optional independent second reader for Critical and High findings via another model CLI
+- Secrets-at-commit template: gitleaks on the staged diff with a baseline file so old findings do not block new commits
+- Add a one-line Not-for clause to skill descriptions, only after the plan 78 trigger evals measure over- and under-triggering
+- Emit one Semgrep rule per confirmed root cause with positive and negative fixtures
+- Fix-verification loop in dynamic-verification: re-run the same probe after a fix, add a regression test, sweep sibling handlers
+- Optional scanner-seed phase: run Semgrep, gitleaks, osv-scanner or CodeQL if installed; hits are leads, never findings; always report tools that did not run
+- Example PR-diff workflow for secaudit: SHA-keyed dedupe, fork-safe pull_request trigger, inline comments for Confirmed findings only
+- Findings JSON schema with unaudited_domains and a Confirmed/Needs-verification tag, plus a stdlib SARIF converter for GitHub code scanning
 - deployment: CSP reporting hygiene, Local Network Access and Connection-Allowlist (emerging Chrome)
 - auth: passkey rpId on IP/public suffix, client-generated challenge, AAGUID in authz
 - python-web-security: torch.load without weights_only and trust_remote_code=True
