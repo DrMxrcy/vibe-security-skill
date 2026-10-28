@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_fbc496dffa0e96::t_a8536baa98744d 5,9
+.roadmap/config.json
+  s_fbc496dffa0e96::t_a8536baa98744d 3,885-887
+ROADMAP.md
+  s_fbc496dffa0e96::t_a8536baa98744d 21,61
+.claude-plugin/marketplace.json
+  s_fbc496dffa0e96::t_e324ed0bfcca9c 12
+.claude-plugin/plugin.json
+  s_fbc496dffa0e96::t_6638e67eaf6519 3
+.codex-plugin/plugin.json
+  s_fbc496dffa0e96::t_c35e5eba647f33 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fff3169bc0460b3c054c06d16653f7b3b109cc05",
+  "prompts": {},
+  "sessions": {
+    "s_fbc496dffa0e96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "652f2b9d-5a18-4cca-8f56-9faf34444282",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
