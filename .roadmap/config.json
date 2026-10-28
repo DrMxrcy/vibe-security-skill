@@ -1,6 +1,6 @@
 {
   "project": "Secaudit",
-  "currentVersion": "3.16.0",
+  "currentVersion": "3.17.0",
   "nextId": 85,
   "items": [
     {
@@ -882,6 +882,8 @@
   },
   "last_seen_sha": "28746e5579a34b2fc1132b7c610ebeed012b1580",
   "releaseNotes": {
-    "3.14.0": "New PHP security checks, including the PHP2Shell remote code execution flaw. New checks for the Node2Shell Brotli flaw and for Node versions that no longer get security fixes. Storybook development servers are now checked for the code-injection flaw disclosed this week. The dependency monitor can optionally cross-check live security incidents too, including ones that vulnerability databases haven't picked up yet."
+    "3.14.0": "New PHP security checks, including the PHP2Shell remote code execution flaw. New checks for the Node2Shell Brotli flaw and for Node versions that no longer get security fixes. Storybook development servers are now checked for the code-injection flaw disclosed this week. The dependency monitor can optionally cross-check live security incidents too, including ones that vulnerability databases haven't picked up yet.",
+    "3.15.0": "The audit is stricter about what it reports. Every finding now passes five written checks, dismissed findings are listed with the reason, and reviews of code changes look through git history for security fixes that were quietly undone. A new model file lets you record exposure, accepted risks and narrow exclusions without ever hiding anything serious. New checks cover double spending, repeated requests, retries and duplicate side effects. A first set of automated tests now checks the skills themselves.",
+    "3.16.0": "New checks for infrastructure code: Terraform, CloudFormation and cloud permissions, including public storage buckets, firewall rules open to the world, wildcard permissions, and secrets or state files committed to git. A new package-health script measures whether each dependency is still maintained, and optional install-time guards ask before an unknown package is installed or a secret is written. Added checks for how AI models are loaded, for unsafe patterns in Angular apps, and for malicious install scripts."
   }
 }

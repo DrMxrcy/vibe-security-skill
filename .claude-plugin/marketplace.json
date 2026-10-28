@@ -9,7 +9,7 @@
       "name": "secaudit",
       "source": "./",
       "description": "Security audits for AI-built apps: secrets, auth, database access, payments, webhooks, supply chain, CI/CD, AI agents and MCP, containers, and framework-specific checks. Whole-app audits run in parallel and rank findings by live advisory data.",
-      "version": "3.14.0",
+      "version": "3.16.0",
       "author": {
         "name": "DrMxrcy"
       },

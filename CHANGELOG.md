@@ -2,12 +2,11 @@
 
 ## v3.16.0 — 2026-10-28
 
-### ✨ New
-- New checks for infrastructure-as-code: public storage buckets, open firewall rules, wildcard cloud permissions and secrets in Terraform files.
+New checks for infrastructure code: Terraform, CloudFormation and cloud permissions, including public storage buckets, firewall rules open to the world, wildcard permissions, and secrets or state files committed to git. A new package-health script measures whether each dependency is still maintained, and optional install-time guards ask before an unknown package is installed or a secret is written. Added checks for how AI models are loaded, for unsafe patterns in Angular apps, and for malicious install scripts.
 
 ## v3.15.0 — 2026-10-28
 
-_Plus behind-the-scenes performance and reliability work._
+The audit is stricter about what it reports. Every finding now passes five written checks, dismissed findings are listed with the reason, and reviews of code changes look through git history for security fixes that were quietly undone. A new model file lets you record exposure, accepted risks and narrow exclusions without ever hiding anything serious. New checks cover double spending, repeated requests, retries and duplicate side effects. A first set of automated tests now checks the skills themselves.
 
 ## v3.14.0 — 2026-10-23
 

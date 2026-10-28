@@ -18,7 +18,7 @@
 - Per-check vulnerable/benign fixtures as regression tests for grep heuristics (UnitOne tests/fixtures, Google expectations.md pattern)
 <!-- Free-form. Drop loose ideas here; scripts never touch this region. -->
 <!-- roadmap:auto:start -->
-**Current version: v3.16.0**
+**Current version: v3.17.0**
 
 ## 📊 Versions
 
@@ -58,8 +58,5 @@
 
 ### [x] v3.15.0 — 100% · 5 items · shipped 2026-10-28 ([history](CHANGELOG.internal.md))
 
-### [x] v3.16.0 — 100%
-- [x] **#82 Add an iac-security skill for Terraform, CloudFormation and cloud IAM** `feature` — 100% ([plan](.roadmap/plans/082-add-an-iac-security-skill-for-terraform-cloudformation-and-cloud-iam.md))
-- [x] **#83 Add a package-health script, rubric and optional pre-install and secret-write hooks** `feature` — 100% ([plan](.roadmap/plans/083-add-a-package-health-script-rubric-and-optional-pre-install-and-secret-write-hooks.md))
-- [x] **#84 Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns** `feature` — 100% ([plan](.roadmap/plans/084-add-small-gap-fillers-ai-component-inventory-angular-sinks-lifecycle-script-patterns.md))
+### [x] v3.16.0 — 100% · 3 items · shipped 2026-10-28 ([history](CHANGELOG.internal.md))
 <!-- roadmap:auto:end -->
