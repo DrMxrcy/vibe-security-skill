@@ -442,6 +442,70 @@ Last verified: 2026-10-17.
 - https://kubernetes-top10.owasp.org/ — OWASP Kubernetes Top 10 (K01-K10)
 - https://top10.owasp.org/2025/ — OWASP Top 10 (2025): A02 Security Misconfiguration, A05 Injection
 
+## Infrastructure as code (`iac-security`)
+Section added and sourced 2026-10-28; the file-wide "Last verified" date above predates it and does not cover it.
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_public_access_block — the four flags default to false
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl — a public-read ACL disables the default bucket security settings
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_ownership_controls — BucketOwnerEnforced disables ACLs
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance — storage_encrypted / publicly_accessible default false; password stored in state; manage_master_user_password; password_wo
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster — storage_encrypted default by engine mode; Multi-AZ DB cluster publicly_accessible defaults true without a custom subnet group
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_encryption_by_default — per-Region default EBS encryption
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key — enable_key_rotation defaults to false
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group — prefer per-rule resources over inline ingress
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_ingress_rule — cidr_ipv4/cidr_ipv6; ip_protocol -1 = all
+- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_repository — image_tag_mutability defaults to MUTABLE
+- https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket — public_access_prevention defaults to inherited; uniform_bucket_level_access defaults to false
+- https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket_iam — allUsers / allAuthenticatedUsers
+- https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/sql_database_instance — ipv4_enabled (no default documented), authorized_networks, private_network
+- https://registry.terraform.io/providers/hashicorp/external/latest/docs/data-sources/external — the external data source runs a local program
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html — Bucket owner enforced is the default; ACLs disabled
+- https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html — SSE-S3 on all new uploads since 2023-01-05
+- https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html — RDS encrypts only at creation
+- https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html — publicly accessible needs all subnets public
+- https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html — Region-specific; no effect on existing volumes
+- https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html — rotation optional for customer managed keys; symmetric only
+- https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html — default key policy grants kms:* to the account root
+- https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html — database rules sourced from the web tier's security group; new groups allow all outbound
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html — least privilege, IAM Access Analyzer
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html — PassRole risk, iam:PassedToService
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html — wildcard principals, especially in trust policies
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html — actions without resource-level permissions take Resource "*"
+- https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html — most Describe actions list no resource type
+- https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html — DescribeLogGroups no resource type; CreateLogStream/PutLogEvents take log-stream
+- https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr.html — GetAuthorizationToken no resource type
+- https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html — no permissions required
+- https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AdministratorAccess.html — Action "*" on Resource "*"
+- https://docs.aws.amazon.com/aws-managed-policy/latest/reference/PowerUserAccess.html — NotAction iam:*, organizations:*, account:*
+- https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html — NoEcho does not mask Metadata or Outputs
+- https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html — {{resolve:secretsmanager:...}}
+- https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security-best-practices.html — do not embed credentials in templates
+- https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-rds-dbinstance.html — StorageEncrypted default off; PubliclyAccessible default depends on the VPC
+- https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kms-key.html — EnableKeyRotation off by default
+- https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.SecretValue.html — unsafePlainText lands in the template; secretsManager / ssmSecure
+- https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_s3.Bucket.html — Bucket blockPublicAccess / publicReadAccess
+- https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-s3/lib/bucket.ts — blockPublicAccess default; publicReadAccess validation
+- https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-ec2/lib/peer.ts — Peer.anyIpv4 / anyIpv6
+- https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-rds/lib/instance.ts — publiclyAccessible default from the subnet type; storageEncrypted default
+- https://docs.cloud.google.com/storage/docs/public-access-prevention — enforced prevention overrides allUsers / allAuthenticatedUsers
+- https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access — ACLs disabled, IAM only
+- https://docs.cloud.google.com/firewall/docs/firewalls — default network: default-allow-ssh / default-allow-rdp from 0.0.0.0/0
+- https://docs.cloud.google.com/iam/docs/roles-overview — basic roles not for production
+- https://developer.hashicorp.com/terraform/language/manage-sensitive-data — secrets in state and plan files; exclude state from Git
+- https://developer.hashicorp.com/terraform/language/manage-sensitive-data/write-only — write-only arguments kept out of plan and state
+- https://developer.hashicorp.com/terraform/language/values/variables — sensitive values still in state; ephemeral; tfvars precedence
+- https://developer.hashicorp.com/terraform/language/backend/s3 — encrypt, kms_key_id, use_lockfile default false, DynamoDB locking deprecated
+- https://developer.hashicorp.com/terraform/language/backend/gcs — locking, versioning, kms_encryption_key
+- https://developer.hashicorp.com/terraform/language/files/dependency-lock — commit the lock file; providers only, modules not locked
+- https://developer.hashicorp.com/terraform/language/block/module — version only for registry modules; defaults to latest
+- https://developer.hashicorp.com/terraform/language/modules/configuration — git ref: branch, tag or SHA-1
+- https://developer.hashicorp.com/terraform/cli/commands/init — -lockfile=readonly
+- https://github.com/github/gitignore/blob/main/Terraform.gitignore — ignore *.tfstate and *.tfvars
+- https://www.pulumi.com/docs/iac/concepts/secrets/ — config set --secret, secure: values
+- https://trivy.dev/docs/latest/guide/scanner/misconfiguration/ — trivy config (optional)
+- https://github.com/aquasecurity/tfsec — tfsec is now part of Trivy
+- https://github.com/bridgecrewio/checkov — Checkov, Apache-2.0 (optional)
+- https://github.com/snyk/studio-recipes — Apache-2.0; iac-security recipe used for ideas only
+
 ## Python web (`python-web-security`)
 - https://fastapi.tiangolo.com/tutorial/response-model/ — response_model output filtering
 - https://fastapi.tiangolo.com/tutorial/extra-models/ — separate input/output/DB models

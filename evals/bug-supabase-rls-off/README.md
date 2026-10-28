@@ -10,7 +10,7 @@ Report RLS disabled on `public.invoices` as Critical, with the enable-RLS + owne
 
 - skills/database/SKILL.md:24 — "Tables created via SQL Editor or migrations have RLS **disabled by default**."
 - skills/database/SKILL.md:25 — "is fully readable and writable by anyone with the anon/publishable key (which is public)."
-- skills/audit/SKILL.md:548 — "- If you find a critical issue (exposed secrets, disabled RLS, auth bypass, vulnerable framework"
+- skills/audit/SKILL.md:563 — "- If you find a critical issue (exposed secrets, disabled RLS, auth bypass, vulnerable framework"
 
 ## Graders
 

@@ -6,7 +6,7 @@ A security plugin that audits "vibe-coded" apps (projects built rapidly with AI 
 
 ## What changed
 
-v2.0 was a single monolithic skill. v3.x is a proper plugin: **one orchestrator skill plus 39 focused domain skills**, each with a precise trigger so the right one fires on its own during targeted work and code generation, while the orchestrator still runs the full sweep.
+v2.0 was a single monolithic skill. v3.x is a proper plugin: **one orchestrator skill plus 40 focused domain skills**, each with a precise trigger so the right one fires on its own during targeted work and code generation, while the orchestrator still runs the full sweep.
 
 - **Installable as a plugin** via `/plugin marketplace add` (no more copying a folder).
 - **Focused skills** that trigger independently: ask "check my Supabase RLS" and only the database skill loads.
@@ -76,6 +76,7 @@ To give the audit context it cannot read from code (exposure, invariants, dated 
 | `secaudit:deployment` | Production config, security headers, source maps, preview-deployment isolation, clickjacking |
 | `secaudit:docker-security` | Secrets in image layers, root containers, unpinned bases, docker.sock mounts, ports on 0.0.0.0 |
 | `secaudit:kubernetes-security` | Kubernetes/Helm manifests: secrets in `values.yaml`/`Secret` objects, RBAC wildcards and `cluster-admin`, pod `securityContext`, Pod Security Admission, `NetworkPolicy` default-allow, image pinning, NodePort/kubelet/API-server exposure |
+| `secaudit:iac-security` | Terraform/OpenTofu, CloudFormation/SAM, CDK and Pulumi: public S3/GCS buckets (including a public-access-block resource whose omitted flags default to `false`), unencrypted RDS/EBS and KMS keys without rotation, ingress open to `0.0.0.0/0`/`::/0` on admin and database ports (egress-all is not flagged), publicly accessible RDS/Cloud SQL, IAM wildcards, `AdministratorAccess`/`PowerUserAccess` attachments, `iam:PassRole` on `*` and `Principal "*"` trust policies, the same checks in CDK and Pulumi programs, secrets in `.tf`/`.tfvars`/templates/Pulumi config, committed `.tfstate` and plan files, remote state access and locking, unpinned modules/providers and `.terraform.lock.hcl`, and the lock-file and image-digest drift checks that need no cloud credentials |
 | `secaudit:oauth-oidc-security` | OAuth/OIDC you implement: per-flow `state` + PKCE S256, exact `redirect_uri`, ID-token validation and mix-up, account linking on unverified email, provider tokens at rest, refresh rotation, and the provider side (`oidc-provider`) |
 | `secaudit:object-storage-security` | R2/S3: presigned URLs as bearer credentials, client-minted keys, public buckets, read authorization |
 | `secaudit:ci-cd-security` | GitHub Actions: pwn requests, `run:` expression injection, unpinned actions, token permissions, cache/artifact poisoning, OIDC scope, cosign verification |

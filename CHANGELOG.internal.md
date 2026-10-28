@@ -2,10 +2,10 @@
 
 _Full work log — every item, including internal/dev work. The curated public changelog is CHANGELOG.md._
 
-## v3.16.0 — (in progress)
+## v3.16.0 — 2026-10-28
 
 ### ✨ New
-- (pending) New checks for infrastructure-as-code: public storage buckets, open firewall rules, wildcard cloud permissions and secrets in Terraform files.
+- New checks for infrastructure-as-code: public storage buckets, open firewall rules, wildcard cloud permissions and secrets in Terraform files.
 - Add a package-health script, rubric and optional pre-install and secret-write hooks
 - Add small gap-fillers: AI component inventory, Angular sinks, lifecycle-script patterns
 

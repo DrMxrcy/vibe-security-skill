@@ -571,6 +571,7 @@ application code, one templating layer up.
   underneath it.
 - `secaudit:deployment` — environment separation and security headers for what's running once a
   workload from this cluster is reachable at a URL.
+- `secaudit:iac-security` — the cloud layer under the cluster (Terraform/CloudFormation for VPC security groups, IAM roles, managed databases, state files and module pinning); manifests and Helm stay here.
 
 ## Sources
 

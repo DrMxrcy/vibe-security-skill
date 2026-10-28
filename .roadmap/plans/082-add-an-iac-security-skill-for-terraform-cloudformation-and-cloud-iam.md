@@ -3,7 +3,7 @@ id: 82
 title: Add an iac-security skill for Terraform, CloudFormation and cloud IAM
 type: feature
 version: 3.16.0
-status: planned
+status: done
 created: 2026-10-28
 ---
 
@@ -26,5 +26,7 @@ created: 2026-10-28
 - **Fails if:** it restates the Kubernetes or bucket-policy skills instead of linking them, or asserts a provider default that was not checked against docs.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Write skills/iac-security/SKILL.md with tested greps and cited sources -> target: skills/iac-security/SKILL.md
-- [ ] Step 2: Wire into audit, README, SOURCES, manifests and sibling cross-references; freshness green -> target: skills/audit/SKILL.md, README.md, SOURCES.md, manifests
+- [x] Step 1: Write skills/iac-security/SKILL.md with tested greps and cited sources -> target: skills/iac-security/SKILL.md
+  > evidence: skills/iac-security written: 15 HCL blocks validated with terraform validate (hashicorp/terraform 1.16.7), cfn-lint clean, provider defaults checked against provider docs; greps identical on macOS BSD grep/awk and Debian GNU grep/mawk under bash, zsh, dash; verifier: spec + 2 adversarial loops (H2, M1-M5, L1-L4 and spec gaps fixed), parent merged (2026-10-28)
+- [x] Step 2: Wire into audit, README, SOURCES, manifests and sibling cross-references; freshness green -> target: skills/audit/SKILL.md, README.md, SOURCES.md, manifests
+  > evidence: wired: audit dispatch item 18 (items 19-35 renumbered), OWASP A01-A04 rows, README row + count 40, SOURCES section, 8 manifest keywords x3, cross-refs in object-storage-security and kubernetes-security, iac-security added to 15 eval grader input_match lists; test-graders OK, 206 unit tests OK, freshness self-check/manifests/fixclaims/links current (2026-10-28)

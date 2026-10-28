@@ -367,25 +367,40 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
     silently don't apply to Deployments, `NetworkPolicy` default-allow, image digest
     pinning and resource limits, and NodePort/kubelet/API-server exposure.
     → `secaudit:kubernetes-security`
-18. **CI/CD pipelines** — if the project has `.github/workflows/` (or any pipeline config): pwn
+18. **Infrastructure as code** — if the project has `*.tf`, `*.tfvars`, `.terraform.lock.hcl`, a
+    committed `terraform.tfstate`, a CloudFormation/SAM template (`template.yaml`,
+    `AWSTemplateFormatVersion`, `Transform: AWS::Serverless-2016-10-31`), `cdk.json`, or
+    `Pulumi.yaml`: S3/GCS buckets made public (a public-access-block resource whose omitted flags
+    default to `false`, public ACLs, `Principal "*"`, `allUsers`), unencrypted RDS/EBS and KMS
+    rotation, security groups/firewall rules open to `0.0.0.0/0`/`::/0` on SSH/RDP/database
+    ports, publicly accessible RDS/Cloud SQL, IAM `Action "*"`/`Resource "*"`/`iam:PassRole` on
+    `*`/`Principal "*"` trust policies and `AdministratorAccess` attachments, the same checks in
+    CDK and Pulumi programs, secrets in `.tf`/`.tfvars`/CloudFormation parameters/CDK/Pulumi
+    config, `.tfstate`/plan files in git, remote state access and locking, unpinned
+    modules/providers and a missing lock file, and credential-free lock-file and image-digest
+    drift. → `secaudit:iac-security`
+    - Bucket-policy depth stays in `secaudit:object-storage-security`; cluster manifests in
+      `secaudit:kubernetes-security`; the pipeline that runs `terraform apply` in
+      `secaudit:ci-cd-security`.
+19. **CI/CD pipelines** — if the project has `.github/workflows/` (or any pipeline config): pwn
     requests (`pull_request_target` / `workflow_run` + a PR-head checkout), expression injection
     into `run:`, actions on mutable tags, default `GITHUB_TOKEN` permissions, secrets in logs,
     cache/artifact poisoning, self-hosted runners, OIDC trust scope, artifact signature
     verification, AI agent actions (`claude-code-action`, `codex-action`, `run-gemini-cli`) on
     issue/comment/`pull_request_target` triggers. → `secaudit:ci-cd-security`
-19. **Cloudflare Workers / Pages** — if the project has a `wrangler.toml` / `wrangler.jsonc` or a
+20. **Cloudflare Workers / Pages** — if the project has a `wrangler.toml` / `wrangler.jsonc` or a
     `hono` dependency: secrets in `[vars]` instead of `wrangler secret`, `.dev.vars` hygiene and
     per-environment non-inheritance, binding blast radius (every route reaches every D1/KV/R2/
     Durable Object binding), Hono middleware ordering and CORS defaults, `serveStatic` path
     handling, `cf-connecting-ip` vs `x-forwarded-for`, D1 prepared statements, KV as a rate-limit
     store, and Cloudflare Access JWT verification. → `secaudit:cloudflare-workers-security`
-20. **Webhook verification** — any route receiving a third-party webhook (`/api/webhooks/`,
+21. **Webhook verification** — any route receiving a third-party webhook (`/api/webhooks/`,
     `/interactions`): per-sender signature verification (GitHub, Slack, Discord, Svix-backed
     senders like Clerk/Resend, Telegram, Twilio, Shopify, Linear, Vercel), raw body before JSON
     parsing, constant-time comparison, replay/idempotency by delivery id, and failing closed when
     the signing secret is unset. → `secaudit:webhook-security`
     - Stripe and RevenueCat webhooks stay in `secaudit:payments` / `secaudit:revenuecat-security`.
-21. **Discord bots & Discord OAuth** — if `discord.js`, `@discordjs/*`, or `discord-api-types` is in
+22. **Discord bots & Discord OAuth** — if `discord.js`, `@discordjs/*`, or `discord-api-types` is in
     any `package.json`, or the app offers "Sign in with Discord": bot token handling (client-exposed
     env, `Shard#env`, one application per environment, reset), privileged intents and invite
     permissions, slash-command authorization beyond `default_member_permissions` (guild-admin
@@ -396,7 +411,7 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
     token revocation). → `secaudit:discord-bot-security`
     - HTTP-interactions signature verification stays in `secaudit:webhook-security`; generic OAuth
       flow mechanics in `secaudit:oauth-oidc-security`.
-22. **Reverse proxies and edge auth** — if the project sets a framework's `trust proxy`/
+23. **Reverse proxies and edge auth** — if the project sets a framework's `trust proxy`/
     `trustProxy`/`app.proxy` option, reads `X-Forwarded-*`, defines a `forwardAuth`/
     `forward_auth`/`auth_request` block, or runs a Traefik/Caddy/nginx/nginx-proxy-manager compose
     service: which forwarded headers a framework actually trusts and at what hop count, IP-keyed
@@ -404,7 +419,7 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
     generation, identity-header injection (`Remote-User`, `X-Forwarded-User`,
     `X-Auth-Request-*`) when the gateway isn't the only path in, the Traefik ForwardAuth CVEs, and
     Cloudflare Access/Tunnel JWT verification. → `secaudit:proxy-trust`
-23. **Realtime connections** — if the project uses `ws`, Socket.IO/`engine.io`, Hono
+24. **Realtime connections** — if the project uses `ws`, Socket.IO/`engine.io`, Hono
     `upgradeWebSocket` (`@hono/node-server` or `@hono/node-ws`), an `'upgrade'` handler on a Next.js
     custom server, `streamSSE`/`text/event-stream`, `EventSource`, or a long-poll endpoint:
     Cross-Site WebSocket Hijacking and exact `Origin` allowlisting (Socket.IO `cors` covers
@@ -415,7 +430,7 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
     LISTEN/NOTIFY or Redis fan-out, `maxPayload`/`maxHttpBufferSize` and connection caps, SSE proxy
     buffering, and the ws/socket.io/engine.io/Hono SSE advisories. → `secaudit:realtime-security`
     - LISTEN/NOTIFY privileges and RLS bypass stay in `secaudit:postgres-security`.
-24. **API surface and accidental exposure** — if the project has more than one service
+25. **API surface and accidental exposure** — if the project has more than one service
     (web/API/worker/bot), a compose file, a Next.js route handler or `rewrites()` that calls another
     backend, a Hono/Express/Fastify/GraphQL API, or sits behind Cloudflare/a reverse proxy: the real
     inventory (published ports vs `expose`, every route, every host via DNS and CT logs, old `/v1`
@@ -428,7 +443,7 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
     - On a whole-app sweep, run its inventory and Map-the-Surface checklist during Reconnaissance;
       the route/host/port lists decide which routes `privilege-escalation`, `web-vulns` (IDOR),
       `auth`, and `rate-limiting` are dispatched against.
-25. **FiveM / CitizenFX** — if the project has an `fxmanifest.lua`, a `server.cfg`, or an API
+26. **FiveM / CitizenFX** — if the project has an `fxmanifest.lua`, a `server.cfg`, or an API
     whose callers are FiveM game servers: `RegisterNetEvent`/`onNet` handlers any client can
     call with arbitrary arguments (authorize on `source`, never on an id/identifier argument;
     money/item/admin events), server-only events networked instead of `AddEventHandler`,
@@ -438,7 +453,7 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
     `PerformHttpRequest` key handling, txAdmin on `0.0.0.0:40120`, and the game-facing API
     (per-community key scoping, cross-community IDOR on event streams, idempotent retries).
     → `secaudit:fivem-security`
-26. **Rich-text editors, document import & HTML sanitizers** — if any `package.json` lists
+27. **Rich-text editors, document import & HTML sanitizers** — if any `package.json` lists
     `@tiptap/*`, `prosemirror-*`, `mammoth`, `rehype-sanitize`/`hast-util-sanitize`,
     `dompurify`/`isomorphic-dompurify`, or `sanitize-html`, or the app has a rich-text/WYSIWYG
     editor or stores user-authored HTML: editor HTML or JSON saved without a server-side
@@ -451,7 +466,7 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
     → `secaudit:rich-text-security`
     - Generic XSS stays in `secaudit:web-vulns`; Markdown rendering of LLM output in
       `secaudit:ai-integration`.
-27. **Multi-tenant isolation** — if the schema has tenant-, org-, workspace-, team-, community- or
+28. **Multi-tenant isolation** — if the schema has tenant-, org-, workspace-, team-, community- or
     account-scoped tables or `tenantId`/`orgId`/`organizationId`/`workspaceId`/`communityId`
     columns, the app uses an organizations plugin (Better Auth organization, Clerk Organizations),
     routes tenants by subdomain or custom domain, or describes itself as multi-tenant SaaS: tenant
@@ -467,22 +482,22 @@ relevant. Each domain skill carries the concrete detection patterns and before/a
 
 **Tier 3 — still covered on a full sweep; often lower or conditional impact.**
 
-28. **Cryptography** — password hashing, secure randomness, weak algorithms/modes, hardcoded
+29. **Cryptography** — password hashing, secure randomness, weak algorithms/modes, hardcoded
     keys/IVs, JWT algorithm confusion, storing app-issued secrets by entropy (API-key prefix +
     SHA-256, peppered HMAC for join/invite codes and PINs, AES-256-GCM + AAD for stored webhook
     URLs and third-party keys). → `secaudit:cryptography`
-29. **Logging, monitoring & integrity** — error info disclosure, secrets/PII in logs, missing
+30. **Logging, monitoring & integrity** — error info disclosure, secrets/PII in logs, missing
     audit logging, insecure deserialization, command injection. → `secaudit:logging-monitoring`
-30. **Supply chain & dependencies** — hallucinated/phantom packages (slopsquatting), unpinned
+31. **Supply chain & dependencies** — hallucinated/phantom packages (slopsquatting), unpinned
     versions, lock file hygiene. → `secaudit:supply-chain`
-31. **React Native** — if a bare/framework-agnostic RN app: secure storage, deep links, WebView,
+32. **React Native** — if a bare/framework-agnostic RN app: secure storage, deep links, WebView,
     native bridge, network/ATS. → `secaudit:react-native-security`
-32. **Expo / EAS** — if an Expo app: `EXPO_PUBLIC_` inlining, EAS secrets, expo-secure-store, OTA
+33. **Expo / EAS** — if an Expo app: `EXPO_PUBLIC_` inlining, EAS secrets, expo-secure-store, OTA
     code signing, config plugins, deep links. → `secaudit:expo-security`
-33. **Python web backends** — if the project has `pyproject.toml`, `requirements.txt`, `manage.py`,
+34. **Python web backends** — if the project has `pyproject.toml`, `requirements.txt`, `manage.py`,
     or a FastAPI app: per-route auth dependencies, `response_model` leakage, Django production
     settings, TLS verification. → `secaudit:python-web-security`
-34. **PHP** — if the project has `composer.json`, `*.php` files, `artisan`, `wp-config.php`, or a
+35. **PHP** — if the project has `composer.json`, `*.php` files, `artisan`, `wp-config.php`, or a
     `FROM php:` Docker base: the running PHP version against the PHP2Shell floors (an unpatched
     runtime is Critical before any app code is read), `unserialize()` on input, `include`/`require`
     with user paths, `eval`/shell exec, PDO with interpolated SQL, `display_errors`/`expose_php`,
@@ -494,7 +509,7 @@ domain skill(s).
 
 ## Optional final phase — dynamic verification
 
-Static tiers 1–31 read code and produce *candidate* findings. When a running instance **or a
+Static tiers 1–35 read code and produce *candidate* findings. When a running instance **or a
 running container** is available and the user authorizes testing of their own system, follow the
 static sweep with `secaudit:dynamic-verification` to confirm or refute findings against it —
 browser probes for the live app (security headers, CORS, unauthenticated routes, IDOR, reflected
@@ -510,10 +525,10 @@ A full sweep covers the OWASP Top 10 (2025), plus the OWASP LLM and Mobile Top 1
 
 | OWASP 2025 | Domain skill(s) |
 |---|---|
-| A01 Broken Access Control | `database`, `auth`, `better-auth-security`, `oauth-oidc-security` (provider tokens at rest, open redirectors), `object-storage-security`, `revenuecat-security`, `privilege-escalation`, `convex-security`, `prisma-security`, `python-web-security`, `php-security` (Laravel unguarded models), `web-vulns` (IDOR, SSRF), `webhook-security` (outbound webhook SSRF hand-off), `proxy-trust` (spoofed X-Forwarded-For bypassing IP-keyed controls, forward-auth identity-header injection), `kubernetes-security` (RBAC wildcards, default ServiceAccount), `postgres-security` (RLS not in force, tenant-context leaks, NOTIFY past RLS), `realtime-security` (CSWSH, room/channel IDOR, cross-tenant fan-out and cursor replay), `api-surface` (BFF open proxies, unauthenticated internal endpoints, origin reachable around the edge), `rich-text-security` (server-side fetches of document image URLs, mammoth external-file reads, cross-tenant document previews), `discord-bot-security` (command authorization, `custom_id` trust, role-sync escalation), `fivem-security` (client-triggerable net events, cross-community IDOR), `auth` (custom-domain claim takeover, cross-host return-URL allowlist), `multi-tenant-isolation` (tenant id from client input, default-tenant host fallback, tenant-less cache keys, job payloads and webhook metadata trusted for the tenant, client-supplied search filters, unscoped impersonation) |
-| A02 Security Misconfiguration | `deployment`, `secrets`, `docker-security`, `cloudflare-workers-security` (`[vars]`, CORS/CSP defaults, origin exposure), `python-web-security` (Django settings), `php-security` (`display_errors`/`expose_php`, `APP_DEBUG`, `.env`/`vendor/` under the web root), `proxy-trust` (permissive trust-proxy settings, missing Host allowlist, unstripped forward-auth headers), `kubernetes-security` (securityContext, Pod Security Admission, NetworkPolicy, exposure), `postgres-security` (roles/grants, `public` schema, pg_hba, listen_addresses), `api-surface` (services on `0.0.0.0`, docs/introspection/inspector/metrics in production), `realtime-security` (Socket.IO `cors` mistaken for an origin check, 100 MiB default `maxPayload`), `discord-bot-security` (intents, invite permissions), `fivem-security` (replicated/public convars, txAdmin/RCON exposure), `mcp-agent-security` (committed agent config: hooks, `env`, MCP auto-approval) |
-| A03 Software Supply Chain Failures | `framework-versions`, `supply-chain`, `php-security` (PHP2Shell runtime floors, Composer, WordPress plugins), `ci-cd-security` (unpinned actions, compromised workflows), `docker-security` (base images), `kubernetes-security` (image digest pinning, Helm chart provenance) |
-| A04 Cryptographic Failures | `cryptography` (incl. entropy-appropriate storage of API keys, join codes and encrypted webhook URLs), `prisma-security` (DATABASE_URL TLS), `postgres-security` (postgres.js `ssl: 'require'`, unencrypted backups), `python-web-security` (verify=False) |
+| A01 Broken Access Control | `database`, `auth`, `better-auth-security`, `oauth-oidc-security` (provider tokens at rest, open redirectors), `object-storage-security`, `revenuecat-security`, `privilege-escalation`, `convex-security`, `prisma-security`, `python-web-security`, `php-security` (Laravel unguarded models), `web-vulns` (IDOR, SSRF), `webhook-security` (outbound webhook SSRF hand-off), `proxy-trust` (spoofed X-Forwarded-For bypassing IP-keyed controls, forward-auth identity-header injection), `kubernetes-security` (RBAC wildcards, default ServiceAccount), `postgres-security` (RLS not in force, tenant-context leaks, NOTIFY past RLS), `realtime-security` (CSWSH, room/channel IDOR, cross-tenant fan-out and cursor replay), `api-surface` (BFF open proxies, unauthenticated internal endpoints, origin reachable around the edge), `rich-text-security` (server-side fetches of document image URLs, mammoth external-file reads, cross-tenant document previews), `discord-bot-security` (command authorization, `custom_id` trust, role-sync escalation), `fivem-security` (client-triggerable net events, cross-community IDOR), `auth` (custom-domain claim takeover, cross-host return-URL allowlist), `multi-tenant-isolation` (tenant id from client input, default-tenant host fallback, tenant-less cache keys, job payloads and webhook metadata trusted for the tenant, client-supplied search filters, unscoped impersonation), `iac-security` (IAM `Action "*"`/`Resource "*"`, `AdministratorAccess` attachments, `iam:PassRole` on `*`, `Principal "*"` trust policies, public buckets and `allUsers` bindings, GCP basic roles) |
+| A02 Security Misconfiguration | `deployment`, `secrets`, `docker-security`, `cloudflare-workers-security` (`[vars]`, CORS/CSP defaults, origin exposure), `python-web-security` (Django settings), `php-security` (`display_errors`/`expose_php`, `APP_DEBUG`, `.env`/`vendor/` under the web root), `proxy-trust` (permissive trust-proxy settings, missing Host allowlist, unstripped forward-auth headers), `kubernetes-security` (securityContext, Pod Security Admission, NetworkPolicy, exposure), `postgres-security` (roles/grants, `public` schema, pg_hba, listen_addresses), `api-surface` (services on `0.0.0.0`, docs/introspection/inspector/metrics in production), `realtime-security` (Socket.IO `cors` mistaken for an origin check, 100 MiB default `maxPayload`), `discord-bot-security` (intents, invite permissions), `fivem-security` (replicated/public convars, txAdmin/RCON exposure), `mcp-agent-security` (committed agent config: hooks, `env`, MCP auto-approval), `iac-security` (public-access-block flags off or omitted, ingress open to `0.0.0.0/0`/`::/0` on admin and database ports, publicly accessible databases, remote state without access control or locking, GCP `default` network rules) |
+| A03 Software Supply Chain Failures | `framework-versions`, `supply-chain`, `php-security` (PHP2Shell runtime floors, Composer, WordPress plugins), `ci-cd-security` (unpinned actions, compromised workflows), `docker-security` (base images), `kubernetes-security` (image digest pinning, Helm chart provenance), `iac-security` (unpinned Terraform modules and providers, missing `.terraform.lock.hcl`, image tags vs digests) |
+| A04 Cryptographic Failures | `cryptography` (incl. entropy-appropriate storage of API keys, join codes and encrypted webhook URLs), `prisma-security` (DATABASE_URL TLS), `postgres-security` (postgres.js `ssl: 'require'`, unencrypted backups), `python-web-security` (verify=False), `iac-security` (unencrypted RDS/EBS storage, KMS keys without rotation) |
 | A05 Injection | `data-access`, `prisma-security`, `php-security` (`include` paths, `eval`, shell exec, PDO interpolation), `web-vulns` (XSS), `cloudflare-workers-security` (D1 query construction), `logging-monitoring` (command injection), `kubernetes-security` (untrusted values interpolated into container command/args), `postgres-security` (LISTEN channel identifiers, SECURITY DEFINER `search_path`), `discord-bot-security` (`allowedMentions` injection), `fivem-security` (NUI XSS), `rich-text-security` (stored XSS through rich-text editors, document import and sanitizer misconfiguration) |
 | A06 Insecure Design | `rate-limiting`, `payments` (partial), `realtime-security` (connection caps, heartbeats, backpressure), `fivem-security` (client-authoritative game logic) |
 | A07 Authentication Failures | `auth`, `better-auth-security`, `oauth-oidc-security` (state/PKCE binding, ID-token validation, account linking), `webhook-security` (per-sender signature verification), `proxy-trust` (unverified forward-auth identity headers, unverified Cloudflare Access JWT), `auth` (multi-host session handoff, host-bound sessions), `realtime-security` (tokens in WebSocket/SSE URLs, connections outliving the session), `discord-bot-security` (bot token, Discord OAuth identity), `fivem-security` (game-server API keys) |

@@ -576,6 +576,7 @@ wrangler r2 bucket lifecycle list user-uploads
 - `secaudit:deployment` — application CORS and response security headers (distinct from §5's
   bucket CORS).
 - `secaudit:rate-limiting` — upload endpoints as a denial-of-wallet surface.
+- `secaudit:iac-security` — the Terraform/CloudFormation/CDK that creates the bucket: public-access-block flags that default to `false` when omitted, public ACLs and `Principal: "*"` policies, GCS `allUsers` and `public_access_prevention`; this skill judges whether the resulting exposure is legitimate.
 
 ## Sources
 
